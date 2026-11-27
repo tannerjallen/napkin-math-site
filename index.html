@@ -329,7 +329,7 @@ async function lock(timeout){
   // score: 2 pts exact spot, 1 pt one spot off
   grade(mine,tr);markDone(p,mine);
   // save the play, then fetch crowd stats (which include it); never blocks the game
-  crowdP=sb('plays',{puzzle_date:p.date,submitted:mine,score:pts,time_ms:taken,player_id:PID,is_daily:tag(p)!=='Bonus'})
+  crowdP=sb('plays',{puzzle_date:p.date,submitted:mine,score:pts,time_s:Math.round(taken/100)/10,player_id:PID,is_daily:tag(p)!=='Bonus'})
     .then(()=>sb('rpc/crowd_stats',{p_date:p.date})).catch(()=>null);
   $('lockrow').hidden=true;$('timer').hidden=true;$('secs').hidden=true;
   $('tip').textContent=timeout?'Time’s up! Checking…':'Checking…';

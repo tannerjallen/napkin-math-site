@@ -103,10 +103,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .verdict{font:var(--hw) calc(28px*var(--hs))/1.05 var(--hand);margin:14px 0 4px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .acts #copy{flex:1 1 100%}
-.cd{display:flex;flex-direction:column;justify-content:center;line-height:1.05;margin-left:4px}
-.acts #other{margin-left:auto}
+.tmrw{margin:16px 0 0;padding:12px 8px;border-top:2px dashed var(--mute);border-bottom:2px dashed var(--mute);text-align:center}
+.tmrw p{font:var(--hw) calc(25px*var(--hs))/1.1 var(--hand);margin:0 0 6px}
+.cd{display:flex;flex-direction:column;align-items:center;line-height:1.05}
 .cd small{font:var(--hw) calc(19px*var(--hs)) var(--hand);color:var(--mute)}
-.cd b{font:var(--hw) calc(28px*var(--hs)) var(--hand);color:var(--ink);min-width:4.4em;font-variant-numeric:tabular-nums}
+.cd b{font:var(--hw) calc(42px*var(--hs)) var(--hand);color:var(--ink);font-variant-numeric:tabular-nums}
+.oldrow{flex:1 1 100%;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.oldrow small{color:var(--mute);font-size:14px}
 .cd a{font:var(--hw) calc(22px*var(--hs))/1.1 var(--hand);color:var(--red)}
 details{margin-top:18px;border-top:2px dashed var(--mute);padding-top:12px}
 summary{font:var(--hw) calc(26px*var(--hs)) var(--hand);cursor:pointer;min-height:34px;color:var(--pen)}
@@ -163,10 +166,10 @@ textarea{width:100%;font:15px/1.4 Inter,sans-serif;border:2px solid var(--ink);b
       <div class="scoreline"><div class="big" id="score"></div><div><div class="grid" id="grid"></div><div class="small muted" style="margin-top:6px" id="brk"></div></div></div>
       <p class="verdict" id="verdict"></p>
       <p class="small muted" id="crowd"></p>
+      <div class="tmrw"><p id="tmrwTxt"></p><div class="cd" id="cd"></div></div>
       <div class="acts">
         <button class="btn" id="copy">Copy result</button>
-        <div class="cd" id="cd"></div>
-        <button class="btn ghost" id="other">Play Anotha’ One</button>
+        <div class="oldrow"><button class="btn ghost" id="other">Play an old napkin</button><small id="otherCap">Past days, just for practice</small></div>
       </div>
       <textarea id="shareTxt" rows="4" readonly hidden aria-label="Share text"></textarea>
       <p class="take" id="take"></p>
@@ -208,7 +211,11 @@ const dayNum=p=>Math.round((new Date(p.date+'T12:00:00')-new Date(LAUNCH+'T12:00
 let todayOverride=null;
 const realToday=()=>new Date().toLocaleDateString('en-CA');
 const today=()=>todayOverride||realToday();
-const tag=p=>dayNum(p)>=1&&p.date<=today()?'#'+dayNum(p):'Bonus';
+// only today's puzzle is the daily; every other day is an "old napkin" (replayable practice, not counted as a daily)
+const isDaily=p=>p.date>=LAUNCH&&p.date===today();
+const shortDate=p=>new Date(p.date+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const oldLabel=p=>p.date>=LAUNCH?'Old napkin · '+shortDate(p):'Old napkin';
+const tag=p=>isDaily(p)?'#'+dayNum(p):oldLabel(p);
 let played=new Set();
 let P=[];
 // puzzles live in puzzles.json; this turns an authored day into what the game needs
@@ -241,8 +248,8 @@ const pop=el=>RM?null:el.animate([{transform:'scale(1)'},{transform:'scale(1.06)
 
 // one daily play per browser: finished dailies are remembered, and coming back shows the result
 const loadDone=()=>{try{return JSON.parse(localStorage.getItem('nm_done'))||{}}catch(e){return {}}};
-const doneOrder=p=>{const o=tag(p)==='Bonus'?null:loadDone()[p.date];return Array.isArray(o)&&o.length===N?o:null};
-function markDone(p,mine){if(tag(p)==='Bonus')return;try{const x=loadDone();x[p.date]=mine;localStorage.setItem('nm_done',JSON.stringify(x))}catch(e){}}
+const doneOrder=p=>{const o=isDaily(p)?loadDone()[p.date]:null;return Array.isArray(o)&&o.length===N?o:null};
+function markDone(p,mine){if(!isDaily(p))return;try{const x=loadDone();x[p.date]=mine;localStorage.setItem('nm_done',JSON.stringify(x))}catch(e){}}
 function grade(mine,tr){res=mine.map((id,k)=>{const off=Math.abs(tr.indexOf(id)-k);return off===0?'y':off===1?'h':'o'});pts=res.reduce((a,r)=>a+(r==='y'?2:r==='h'?1:0),0)}
 function markCards(mine,tr,anim){
   tr.forEach((id,k)=>{
@@ -280,7 +287,7 @@ function testPanel(){
   $('tforget').onclick=()=>{try{localStorage.removeItem('nm_done')}catch(e){}$('tforget').textContent='Forgotten - you can replay'};
   $('testbar').hidden=false;pick();
 }
-function days(){const p=P[d];$('days').textContent=p?`${tag(p)==='Bonus'?'Bonus round':'Today, '+tag(p)} · ${p.m}`:''}
+function days(){const p=P[d];$('days').textContent=p?`${isDaily(p)?'Today, '+tag(p):tag(p)} · ${p.m}`:''}
 function build(){
   const p=P[d];
   $('list').innerHTML=order.map(id=>{const it=p.items[id];return `<li><button class="card" data-id="${id}"><span class="it">${esc(it.l)}<small>${esc(it.s)}</small></span><span class="val">${esc(it.t)}<small></small></span></button></li>`}).join('');
@@ -329,7 +336,7 @@ async function lock(timeout){
   // score: 2 pts exact spot, 1 pt one spot off
   grade(mine,tr);markDone(p,mine);
   // save the play, then fetch crowd stats (which include it); never blocks the game
-  crowdP=sb('plays',{puzzle_date:p.date,submitted:mine,score:pts,time_s:Math.round(taken/100)/10,player_id:PID,is_daily:tag(p)!=='Bonus'})
+  crowdP=sb('plays',{puzzle_date:p.date,submitted:mine,score:pts,time_s:Math.round(taken/100)/10,player_id:PID,is_daily:isDaily(p)})
     .then(()=>sb('rpc/crowd_stats',{p_date:p.date})).catch(()=>null);
   $('lockrow').hidden=true;$('timer').hidden=true;$('secs').hidden=true;
   $('tip').textContent=timeout?'Time’s up! Checking…':'Checking…';
@@ -389,6 +396,13 @@ function results(p,tr){
   $('notes').innerHTML=tr.map(id=>{const it=p.items[id];return `<dt>${esc(it.l)} - ${esc(it.t)}</dt><dd>${esc(it.n)}</dd>`}).join('');
   $('take').textContent=p.take;$('src').textContent='Sources: '+p.src;
   $('shareTxt').hidden=true;$('copy').textContent='Copy result';
+  const todayP=P.find(q=>q.date===today()),dailyDone=!!(todayP&&isDaily(todayP)&&doneOrder(todayP));
+  $('tmrwTxt').textContent=isDaily(p)?'That’s today’s napkin. Come back tomorrow for a fresh one.'
+    :dailyDone?'That was an old napkin, just for practice. Fresh one tomorrow.':'That was an old napkin, just for practice.';
+  const anyOld=P.some(q=>q.date<=today()&&!isDaily(q)&&q!==p);
+  $('other').textContent=isDaily(p)?'Play an old napkin':'Another old napkin';
+  $('other').disabled=!anyOld;if(!anyOld)$('other').textContent='No old napkins yet - see you tomorrow';
+  $('otherCap').hidden=!isDaily(p)||!anyOld;
   $('result').hidden=false;countdown();
   if(!RM)$('result').animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:400,easing:'ease-out'});
   setTimeout(()=>$('result').scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'}),50);
@@ -440,7 +454,7 @@ $('other').addEventListener('click',()=>{
   d=pool[Math.floor(Math.random()*pool.length)];days();start();
 });
 $('copy').addEventListener('click',async()=>{
-  const t=`Napkin Math ${tag(P[d])} · ${P[d].m}\n${gridTxt()}  ${pts}/10\nCan you beat it? ${LINK}`;
+  const t=`Napkin Math ${isDaily(P[d])?tag(P[d]):'· '+tag(P[d])} · ${P[d].m}\n${gridTxt()}  ${pts}/10\nCan you beat it? ${LINK}`;
   try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied!'}
   catch(e){const a=$('shareTxt');a.value=t;a.hidden=false;a.select();$('copy').textContent='Copy the text below'}
 });

@@ -57,6 +57,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn:disabled{opacity:.4;cursor:default}
 .btn.ghost{background:transparent;color:var(--ink)}
 .btn.wide{width:100%}
+#go{flex-direction:column;padding:10px 20px;gap:2px}#go small{font:var(--hw) calc(18px*var(--hs))/1.15 var(--hand);opacity:.85}#go small:empty{display:none}
 :focus-visible{outline:3px solid var(--pen);outline-offset:3px}
 [hidden]{display:none!important}
 .testbar{margin:0 0 14px;padding:10px 12px;border:2px dashed var(--red);border-radius:8px;font-size:14px}
@@ -135,9 +136,9 @@ textarea{width:100%;font:15px/1.4 Inter,sans-serif;border:2px solid var(--ink);b
   <section id="start">
     <h1>One measure. Five things. We did the napkin math.</h1>
     <ul class="rules">
-      <li>Drag to reorder, or tap two to swap. Most at the top, least at the bottom.</li>
-      <li>You have 60 seconds - no time to look anything up.</li>
-      <li>2 points for each item in its exact spot, 1 point if it's one spot off.</li>
+      <li>You have 60 seconds</li>
+      <li>Rank all five items</li>
+      <li>Most at the top, least at the bottom</li>
     </ul>
     <p class="small muted" id="days" style="margin:0 0 14px"></p>
     <div class="testbar" id="testbar" hidden>
@@ -147,20 +148,20 @@ textarea{width:100%;font:15px/1.4 Inter,sans-serif;border:2px solid var(--ink);b
       <ol id="tanswer" hidden></ol>
       <button type="button" id="tforget" style="margin-top:8px;font-size:13px;padding:4px 10px;border:1.5px solid var(--ink);border-radius:6px;background:var(--slip)">Forget my finished days</button>
     </div>
-    <button class="btn wide" id="go">Play</button>
+    <button class="btn wide" id="go"><span id="goTxt">Play</span><small id="goHow"></small></button>
   </section>
 
   <section id="game" hidden>
     <div class="measure"><b id="mName"></b><span id="secs">60s</span></div>
     <div class="timer" id="timer"><i id="tbar"></i></div>
-    <p class="tip" id="tip">Drag to reorder, or tap two to swap.</p>
+    <p class="tip" id="tip">Order all five, then lock it in. Drag, or tap two to swap.</p>
     <p class="end-lab" id="lo"></p>
     <div class="ladder" id="ladder">
       <ol class="nums" aria-hidden="true"><li><span>1</span></li><li><span>2</span></li><li><span>3</span></li><li><span>4</span></li><li><span>5</span></li></ol>
       <ul class="list" id="list"></ul>
     </div>
     <p class="end-lab" id="hi" style="margin-top:6px"></p>
-    <div class="lockrow" id="lockrow"><button class="btn wide" id="lock">Lock it in</button></div>
+    <div class="lockrow" id="lockrow"><button class="btn wide" id="lock">Lock in my order</button></div>
 
     <div class="result" id="result" hidden>
       <div class="scoreline"><div class="big" id="score"></div><div><div class="grid" id="grid"></div><div class="small muted" style="margin-top:6px" id="brk"></div></div></div>
@@ -287,7 +288,9 @@ function testPanel(){
   $('tforget').onclick=()=>{try{localStorage.removeItem('nm_done')}catch(e){}$('tforget').textContent='Forgotten - you can replay'};
   $('testbar').hidden=false;pick();
 }
-function days(){const p=P[d];$('days').textContent=p?`${isDaily(p)?'Today, '+tag(p):tag(p)} · ${p.m}`:''}
+function days(){const p=P[d];$('days').textContent=p?`${isDaily(p)?'Today, '+tag(p):tag(p)} · ${p.m}`:'';$('goHow').textContent=p?howTo(p):'';$('goTxt').textContent=!p?'Play':!isDaily(p)?'Play this old napkin':doneOrder(p)?'See how you did today':'Play today’s napkin'}
+// "Order from longest ago to most recent"; generic ends (Most/Highest...) also name the measure
+function howTo(p){const hi=p.hi.toLowerCase(),lo=p.lo.toLowerCase(),gen=/^(most|fewest|least|highest|lowest)$/;return gen.test(hi)||gen.test(lo)?`Order the items by ${p.m.toLowerCase()}, ${hi} to ${lo}`:`Order the items from ${hi} to ${lo}`}
 function build(){
   const p=P[d];
   $('list').innerHTML=order.map(id=>{const it=p.items[id];return `<li><button class="card" data-id="${id}"><span class="it">${esc(it.l)}<small>${esc(it.s)}</small></span><span class="val">${esc(it.t)}<small></small></span></button></li>`}).join('');
@@ -309,7 +312,7 @@ function start(){
   const p=P[d];order=[...p.order];sel=null;locked=false;
   setupRound(p);played.add(d);
   $('ladder').classList.remove('shown');$('result').hidden=true;$('lockrow').hidden=false;$('timer').hidden=false;$('secs').hidden=false;
-  $('tip').textContent='Drag to reorder, or tap two to swap.';
+  $('tip').textContent='Order all five, then lock it in. Drag, or tap two to swap.';
   show('game');build();window.scrollTo(0,0);t0=performance.now();tick();
 }
 function tick(){
@@ -322,7 +325,7 @@ function tick(){
 function tap(id){
   if(locked)return;
   if(sel===null){sel=id;cardEl(id).classList.add('sel');$('tip').textContent='Now tap the one to swap with.';return}
-  const a=sel;sel=null;cardEl(a).classList.remove('sel');$('tip').textContent='Drag to reorder, or tap two to swap.';
+  const a=sel;sel=null;cardEl(a).classList.remove('sel');$('tip').textContent='Order all five, then lock it in. Drag, or tap two to swap.';
   if(a===id)return;
   
   const i=order.indexOf(a),j=order.indexOf(id);[order[i],order[j]]=[order[j],order[i]];
@@ -419,7 +422,7 @@ $('list').addEventListener('pointermove',e=>{
   if(!drag||e.pointerId!==drag.pid)return;
   const dy=e.clientY-drag.y0;
   if(!drag.on){if(Math.abs(dy)<7)return;drag.on=true;try{drag.el.setPointerCapture(drag.pid)}catch(_){}
-    if(sel!==null){cardEl(sel).classList.remove('sel');sel=null;$('tip').textContent='Drag to reorder, or tap two to swap.'}
+    if(sel!==null){cardEl(sel).classList.remove('sel');sel=null;$('tip').textContent='Order all five, then lock it in. Drag, or tap two to swap.'}
     drag.el.classList.add('drag');}
   e.preventDefault();
   const lis=[...$('list').children],i=order.indexOf(drag.id);

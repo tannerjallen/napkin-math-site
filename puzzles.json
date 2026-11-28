@@ -397,5 +397,54 @@
       "Cell (Dehasque et al. 2024)",
       "World History Encyclopedia"
     ]
+  },
+  {
+    "date": "2026-11-29",
+    "measure": "Density",
+    "most": "Densest",
+    "least": "Lightest",
+    "items": [
+      {
+        "name": "Aluminum",
+        "detail": "Soda cans, foil",
+        "value": 2.7,
+        "display": "2.70 g/cm³",
+        "note": "A third as dense as steel, which is why planes and soda cans are made of it."
+      },
+      {
+        "name": "Copper",
+        "detail": "Pennies' old recipe, wiring",
+        "value": 8.96,
+        "display": "8.96 g/cm³",
+        "note": "About 14% denser than iron (7.87). Pennies from 1962 to 1981 were 95% copper."
+      },
+      {
+        "name": "Lead",
+        "detail": "Fishing weights",
+        "value": 11.34,
+        "display": "11.34 g/cm³",
+        "note": "The poster child for heavy - yet gold is 70% denser."
+      },
+      {
+        "name": "Gold",
+        "detail": "A pure bullion bar",
+        "value": 19.32,
+        "display": "19.32 g/cm³",
+        "note": "A standard 400-oz bar weighs about 12.4 kg (27.5 lb), yet it's smaller than a house brick."
+      },
+      {
+        "name": "Platinum",
+        "detail": "Jewelry, catalytic converters",
+        "value": 21.45,
+        "display": "21.45 g/cm³",
+        "note": "About 11% denser than gold. Only osmium and iridium beat it among the elements."
+      }
+    ],
+    "takeaway": "Lead isn't even close - a gold bar weighs 70% more than the same bar in lead, and platinum beats gold.",
+    "sources": [
+      "CRC Handbook of Chemistry and Physics",
+      "Royal Society of Chemistry",
+      "US Mint"
+    ]
   }
 ]

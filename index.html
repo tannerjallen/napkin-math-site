@@ -89,6 +89,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .card .val small{display:block;font:var(--hw) calc(16px*var(--hs)) var(--hand);color:var(--mute)}
 .shown .card .val{opacity:1}
 .list .card{touch-action:none;user-select:none;-webkit-user-select:none}
+.list.done .card{touch-action:auto} /* round over: touching a card scrolls the page again */
 .card.drag{z-index:5;transition:none;box-shadow:4px 8px 0 rgba(0,0,0,.18);cursor:grabbing}
 .card.sel{border-width:3px;box-shadow:3px 4px 0 var(--ink);transform:translateX(6px) rotate(-.6deg)}
 .card.y{border-color:var(--good);background:color-mix(in srgb,var(--good) 18%,var(--slip))}
@@ -111,6 +112,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cd b{font:var(--hw) calc(42px*var(--hs)) var(--hand);color:var(--ink);font-variant-numeric:tabular-nums}
 .oldrow{flex:1 1 100%;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .oldrow small{color:var(--mute);font-size:14px}
+.oldrow .locked{border-style:dashed}
+#gate{max-width:min(90vw,360px);padding:20px 20px 18px;border:2px solid var(--ink);border-radius:18px 6px 20px 8px/8px 20px 6px 18px;background:var(--paper);color:var(--ink);box-shadow:3px 4px 0 var(--ink)}
+#gate::backdrop{background:rgba(0,0,0,.35)}
+.gate-h{font:var(--hw) calc(30px*var(--hs))/1.05 var(--hand);margin:0 0 8px}
 .cd a{font:var(--hw) calc(22px*var(--hs))/1.1 var(--hand);color:var(--red)}
 details{margin-top:18px;border-top:2px dashed var(--mute);padding-top:12px}
 summary{font:var(--hw) calc(26px*var(--hs)) var(--hand);cursor:pointer;min-height:34px;color:var(--pen)}
@@ -146,7 +151,7 @@ textarea{width:100%;font:15px/1.4 Inter,sans-serif;border:2px solid var(--ink);b
       <label>Play as if today is <select id="tsel"></select></label>
       <label class="tchk"><input type="checkbox" id="tans"> Show the answer</label>
       <ol id="tanswer" hidden></ol>
-      <button type="button" id="tforget" style="margin-top:8px;font-size:13px;padding:4px 10px;border:1.5px solid var(--ink);border-radius:6px;background:var(--slip)">Forget my finished days</button>
+      <button type="button" id="tforget" style="margin-top:8px;font-size:13px;padding:4px 10px;border:1.5px solid var(--ink);border-radius:6px;background:var(--slip)">Forget my finished days and unlocks</button>
     </div>
     <button class="btn wide" id="go"><span id="goTxt">Play</span><small id="goHow"></small></button>
   </section>
@@ -173,6 +178,7 @@ textarea{width:100%;font:15px/1.4 Inter,sans-serif;border:2px solid var(--ink);b
         <div class="oldrow"><button class="btn ghost" id="other">Play an old napkin</button><small id="otherCap">Past days, just for practice</small></div>
       </div>
       <textarea id="shareTxt" rows="4" readonly hidden aria-label="Share text"></textarea>
+      <dialog id="gate" aria-labelledby="gateH"><p class="gate-h" id="gateH">Unlock old napkins</p><p id="gateTxt"></p><button class="btn wide" id="gateOk">Got it</button></dialog>
       <p class="take" id="take"></p>
       <details>
         <summary>Show me the (napkin) math!</summary>
@@ -190,8 +196,9 @@ textarea{width:100%;font:15px/1.4 Inter,sans-serif;border:2px solid var(--ink);b
 const ARTIFACT="https://claude.ai/artifact/XQiLwTyUs4mWDgcEBUPjZ3";
 // share link = wherever the game is hosted; falls back to the Claude preview link
 const LIVE='https://napkin-math.com/';
-// test mode: running on this computer (tools/playtest.sh). Lets you play any date and never saves plays.
-const TEST=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)||location.protocol==='file:';
+// test mode: running on this computer or through the playtest phone link (tools/playtest.sh, a *.trycloudflare.com tunnel).
+// Lets you play any date and never saves plays. Never the live site.
+const TEST=/^(localhost|127\.0\.0\.1|\[::1\]|[a-z0-9-]+\.trycloudflare\.com)$/.test(location.hostname)||location.protocol==='file:';
 const LINK=TEST?LIVE:/claude|anthropic/.test(location.hostname)?ARTIFACT:location.origin+location.pathname.replace(/index\.html?$/,'').replace(/([^/])$/,'$1/');
 // works at /napkin-math, /napkin-math/ or /napkin-math/index.html
 const BASE=/\/$|\.html?$/.test(location.pathname)?'':(location.pathname.split('/').pop()+'/');
@@ -206,8 +213,20 @@ function sb(path,body){
   const h={apikey:SB_KEY,'Content-Type':'application/json'};if(SB_KEY.startsWith('eyJ'))h.Authorization='Bearer '+SB_KEY;
   const ac=new AbortController();setTimeout(()=>ac.abort(),5000);
   return fetch(SB_URL.replace(/\/$/,'')+'/rest/v1/'+path,{method:'POST',headers:{...h,Prefer:'return=minimal'},body:JSON.stringify(body),signal:ac.signal})
-    .then(r=>{if(!r.ok)throw new Error(r.status);return r.status===204?null:r.json()});
+    .then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(t=>t?JSON.parse(t):null);
 }
+// ?r=<tag> on the link someone arrived from (shared links carry ?r=s). Kept for the visit, then dropped from the address bar.
+const REF=(()=>{const ok=v=>v&&/^[A-Za-z0-9_-]{1,16}$/.test(v)?v:null;let q=null;
+  try{q=ok(new URLSearchParams(location.search).get('r'));if(q){sessionStorage.setItem('nm_ref',q);history.replaceState(null,'',location.pathname+location.hash)}
+    return q||ok(sessionStorage.getItem('nm_ref'))}catch(e){return q}})();
+// funnel events (visit, start, finish, share_click, share_done, other_click) - insert-only, never blocks play
+function ev(kind,meta){const p=P[d];sb('events',{kind,ref:REF,meta:meta||null,puzzle_date:p?p.date:null,player_id:PID}).catch(()=>{})}
+const SHARE_LINK=LINK===ARTIFACT?LINK:LINK+'?r=s';
+// phones get the native share sheet (Messages, WhatsApp...); computers copy to the clipboard
+const NATIVE=!!navigator.share&&matchMedia('(pointer:coarse)').matches;
+// share to unlock: sharing or copying a result unlocks old napkins for the rest of that day
+let unlockMem=false;
+const unlocked=()=>{if(unlockMem)return true;try{return localStorage.getItem('nm_unlock')===today()}catch(e){return false}};
 const dayNum=p=>Math.round((new Date(p.date+'T12:00:00')-new Date(LAUNCH+'T12:00:00'))/864e5)+1;
 let todayOverride=null;
 const realToday=()=>new Date().toLocaleDateString('en-CA');
@@ -267,7 +286,7 @@ function showDone(){
   clearInterval(cdTimer);cancelAnimationFrame(raf);
   const p=P[d],tr=truth(p),mine=doneOrder(p);
   if(!mine){start();return}
-  locked=true;sel=null;played.add(d);grade(mine,tr);setupRound(p);
+  locked=true;sel=null;played.add(d);grade(mine,tr);setupRound(p);$('list').classList.add('done');
   order=[...tr];build();markCards(mine,tr,false);
   $('ladder').classList.add('shown');$('lockrow').hidden=true;$('timer').hidden=true;$('secs').hidden=true;
   $('tip').textContent='You already played today’s napkin. Here’s how you did.';
@@ -285,7 +304,7 @@ function testPanel(){
     $('tanswer').innerHTML=truth(p).map(id=>`<li>${esc(p.items[id].l)} - ${esc(p.items[id].t)}</li>`).join('');
   };
   sel.value=d;sel.onchange=pick;$('tans').onchange=()=>$('tanswer').hidden=!$('tans').checked;
-  $('tforget').onclick=()=>{try{localStorage.removeItem('nm_done')}catch(e){}$('tforget').textContent='Forgotten - you can replay'};
+  $('tforget').onclick=()=>{try{localStorage.removeItem('nm_done');localStorage.removeItem('nm_unlock')}catch(e){}unlockMem=false;$('tforget').textContent='Forgotten - you can replay'};
   $('testbar').hidden=false;pick();
 }
 function days(){const p=P[d];$('days').textContent=p?`${isDaily(p)?'Today, '+tag(p):tag(p)} · ${p.m}`:'';$('goHow').textContent=p?howTo(p):'';$('goTxt').textContent=!p?'Play':!isDaily(p)?'Play this old napkin':doneOrder(p)?'See how you did today':'Play today’s napkin'}
@@ -309,8 +328,8 @@ function flip(change,{dur=320,stagger=0,ease='cubic-bezier(.2,.8,.2,1)'}={}){
 function reorderDom(){const ul=$('list');order.forEach(id=>ul.appendChild(cardEl(id).parentElement))}
 function start(){
   clearInterval(cdTimer);
-  const p=P[d];order=[...p.order];sel=null;locked=false;
-  setupRound(p);played.add(d);
+  const p=P[d];order=[...p.order];sel=null;locked=false;$('list').classList.remove('done');
+  setupRound(p);played.add(d);ev('start',isDaily(p)?'daily':'old');
   $('ladder').classList.remove('shown');$('result').hidden=true;$('lockrow').hidden=false;$('timer').hidden=false;$('secs').hidden=false;
   $('tip').textContent='Order all five, then lock it in. Drag, or tap two to swap.';
   show('game');build();window.scrollTo(0,0);t0=performance.now();tick();
@@ -332,12 +351,12 @@ function tap(id){
   flip(reorderDom,{dur:300});
 }
 async function lock(timeout){
-  if(locked)return;locked=true;cancelAnimationFrame(raf);
+  if(locked)return;locked=true;cancelAnimationFrame(raf);$('list').classList.add('done');
   if(sel!==null){cardEl(sel).classList.remove('sel');sel=null}
   const p=P[d],tr=truth(p),mine=[...order];
   const taken=Math.min(T,Math.round(performance.now()-t0));
   // score: 2 pts exact spot, 1 pt one spot off
-  grade(mine,tr);markDone(p,mine);
+  grade(mine,tr);markDone(p,mine);ev('finish',timeout?'timeout':'lock');
   // save the play, then fetch crowd stats (which include it); never blocks the game
   crowdP=sb('plays',{puzzle_date:p.date,submitted:mine,score:pts,time_s:Math.round(taken/100)/10,player_id:PID,is_daily:isDaily(p)})
     .then(()=>sb('rpc/crowd_stats',{p_date:p.date})).catch(()=>null);
@@ -378,6 +397,14 @@ function countdown(){
 }
 const sq={y:'🟩',h:'🟨',o:'⬜'};
 const gridTxt=()=>res.map(r=>sq[r]).join('');
+function gateUI(){
+  const p=P[d],anyOld=P.some(q=>q.date<=today()&&!isDaily(q)&&q!==p),open=unlocked(),o=$('other'),c=$('otherCap');
+  o.disabled=!anyOld;o.classList.toggle('locked',anyOld&&!open);
+  if(!anyOld){o.textContent='No old napkins yet - see you tomorrow';c.hidden=true;return}
+  o.textContent=(open?'':'🔒 ')+(isDaily(p)?'Play an old napkin':'Another old napkin');
+  c.textContent=open?'Past days, just for practice':'Send your result to at least one person to unlock';
+  c.hidden=open&&!isDaily(p);
+}
 function results(p,tr){
   $('score').textContent=`${pts}/10`;$('grid').textContent=gridTxt();
   const E=res.filter(r=>r==='y').length,H=res.filter(r=>r==='h').length;$('brk').textContent=`${E} exact (2 pts each) · ${H} one off (1 pt each)`;
@@ -398,14 +425,11 @@ function results(p,tr){
   $('scaleNote').textContent=p.scale==='log'?`Log scale - the biggest is ${Math.round(mx/mn).toLocaleString()}× the smallest.`:'Bars are to scale.';
   $('notes').innerHTML=tr.map(id=>{const it=p.items[id];return `<dt>${esc(it.l)} - ${esc(it.t)}</dt><dd>${esc(it.n)}</dd>`}).join('');
   $('take').textContent=p.take;$('src').textContent='Sources: '+p.src;
-  $('shareTxt').hidden=true;$('copy').textContent='Copy result';
+  $('shareTxt').hidden=true;$('copy').textContent=NATIVE?'Share result':'Copy result';
   const todayP=P.find(q=>q.date===today()),dailyDone=!!(todayP&&isDaily(todayP)&&doneOrder(todayP));
   $('tmrwTxt').textContent=isDaily(p)?'That’s today’s napkin. Come back tomorrow for a fresh one.'
     :dailyDone?'That was an old napkin, just for practice. Fresh one tomorrow.':'That was an old napkin, just for practice.';
-  const anyOld=P.some(q=>q.date<=today()&&!isDaily(q)&&q!==p);
-  $('other').textContent=isDaily(p)?'Play an old napkin':'Another old napkin';
-  $('other').disabled=!anyOld;if(!anyOld)$('other').textContent='No old napkins yet - see you tomorrow';
-  $('otherCap').hidden=!isDaily(p)||!anyOld;
+  gateUI();
   $('result').hidden=false;countdown();
   if(!RM)$('result').animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:400,easing:'ease-out'});
   setTimeout(()=>$('result').scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'}),50);
@@ -446,7 +470,9 @@ function endDrag(e){
 }
 $('list').addEventListener('pointerup',endDrag);$('list').addEventListener('pointercancel',endDrag);
 $('lock').addEventListener('click',()=>lock(false));
-$('other').addEventListener('click',()=>{
+$('other').addEventListener('click',async()=>{
+  if(!unlocked()){ev('other_click','locked');openGate();return} // teach the share button; sharing unlocks
+  ev('other_click');
   // only days up to today, never a daily that's already finished
   const ok=k=>P[k].date<=today()&&!doneOrder(P[k]);
   const nx=P[d].next?P.findIndex(q=>q.date===P[d].next):-1;
@@ -456,11 +482,31 @@ $('other').addEventListener('click',()=>{
   if(!pool.length)return;
   d=pool[Math.floor(Math.random()*pool.length)];days();start();
 });
-$('copy').addEventListener('click',async()=>{
-  const t=`Napkin Math ${isDaily(P[d])?tag(P[d]):'· '+tag(P[d])} · ${P[d].m}\n${gridTxt()}  ${pts}/10\nCan you beat it? ${LINK}`;
-  try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied!'}
-  catch(e){const a=$('shareTxt');a.value=t;a.hidden=false;a.select();$('copy').textContent='Copy the text below'}
-});
+const shareText=()=>`Napkin Math ${isDaily(P[d])?tag(P[d]):'· '+tag(P[d])} · ${P[d].m}\n${gridTxt()}  ${pts}/10\nCan you beat it? ${SHARE_LINK}`;
+function unlock(how){ev('share_done',how);unlockMem=true;try{localStorage.setItem('nm_unlock',today())}catch(e){}gateUI();if(!RM)pop($('other'))}
+// returns true once the result went out (or was copied); the page can't see whether a message was actually sent
+async function doShare(){
+  const t=shareText();ev('share_click',NATIVE?'share':'copy');
+  if(NATIVE){
+    try{await navigator.share({text:t});$('copy').textContent='Shared!';unlock('share');return true}
+    catch(e){if(e&&e.name==='AbortError')return false} // closed the sheet: stay locked; other errors fall back to copying
+  }
+  try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied! Paste it to a friend';unlock('copy');return true}
+  catch(e){const a=$('shareTxt');a.value=t;a.hidden=false;a.select();$('copy').textContent='Copy the text below';unlock('copy');return true}
+}
+$('copy').addEventListener('click',doShare);
+// locked old napkins: a short note that points at the share button, so players learn to use it
+function nudgeShare(){const c=$('copy');c.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});
+  setTimeout(()=>{shake(c,6,500);pop(c)},RM?0:350)}
+function openGate(){
+  const g=$('gate');
+  $('gateTxt').textContent=NATIVE?'Share your score with at least one person to unlock old napkins. Use the Share result button.'
+    :'Copy your score and send it to at least one person to unlock old napkins. Use the Copy result button.';
+  if(g.showModal&&!g.open){try{g.showModal();return}catch(e){}}
+  nudgeShare();
+}
+$('gateOk').addEventListener('click',()=>{$('gate').close();nudgeShare()});
+$('gate').addEventListener('click',e=>{if(e.target===$('gate')){$('gate').close();nudgeShare()}});
 $('go').disabled=true;
 const getP=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
 (BASE?getP(BASE+'puzzles.json').catch(()=>getP('puzzles.json')):getP('puzzles.json'))
@@ -470,9 +516,9 @@ const getP=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.st
   P=list.slice().sort((a,b)=>a.date<b.date?-1:1).map(adapt);
   const today=realToday();
   let k=P.findIndex(p=>p.date===today);if(k<0){k=-1;P.forEach((p,i)=>{if(p.date<=today)k=i});if(k<0)k=0}
-  d=k;days();$('go').disabled=false;
+  d=k;days();$('go').disabled=false;ev('visit');
   if(TEST)testPanel();else if(doneOrder(P[d]))showDone();
-}).catch(e=>{$('days').textContent='Could not load puzzles.json';});
+}).catch(e=>{$('days').textContent='Could not load puzzles.json';ev('visit','no-puzzles')});
 }
 </script>
 </body>

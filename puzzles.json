@@ -446,5 +446,56 @@
       "Royal Society of Chemistry",
       "US Mint"
     ]
+  },
+  {
+    "date": "2026-11-30",
+    "measure": "Pressure",
+    "most": "Highest",
+    "least": "Lowest",
+    "items": [
+      {
+        "name": "An NBA basketball",
+        "detail": "Official game ball",
+        "value": 8,
+        "display": "≈8 psi",
+        "note": "NBA rules call for 7.5 to 8.5 psi - about a tenth of a road-bike tire."
+      },
+      {
+        "name": "An NFL football",
+        "detail": "Official game ball",
+        "value": 13,
+        "display": "≈13 psi",
+        "note": "The rule is 12.5 to 13.5 psi - the range at the center of 2015's Deflategate."
+      },
+      {
+        "name": "A car tire",
+        "detail": "2025 Toyota Camry",
+        "value": 35,
+        "display": "35 psi",
+        "note": "Straight off the sticker in the driver's door jamb. Most sedans sit around 32 to 35."
+      },
+      {
+        "name": "A champagne bottle",
+        "detail": "Sealed and chilled",
+        "value": 87,
+        "display": "≈87 psi",
+        "note": "About 6 bar of fizz when chilled - two and a half car tires' worth. That's why the cork wears a wire cage."
+      },
+      {
+        "name": "An espresso shot",
+        "detail": "Water forced through grounds",
+        "value": 130,
+        "display": "≈130 psi",
+        "note": "The classic espresso standard is 9 bar, about 130 psi, pushed through a puck of coffee."
+      }
+    ],
+    "takeaway": "The bottle of bubbly on your table holds more than twice the pressure of your car's tires.",
+    "sources": [
+      "NBA Official Rules",
+      "NFL Football Operations",
+      "Toyota",
+      "Liger-Belair, University of Reims",
+      "Istituto Nazionale Espresso Italiano"
+    ]
   }
 ]

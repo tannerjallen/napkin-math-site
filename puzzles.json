@@ -497,5 +497,53 @@
       "Liger-Belair, University of Reims",
       "Istituto Nazionale Espresso Italiano"
     ]
+  },
+  {
+    "date": "2026-12-01",
+    "measure": "Age",
+    "most": "Oldest",
+    "least": "Youngest",
+    "items": [
+      {
+        "name": "Zendaya",
+        "detail": "Euphoria, Dune",
+        "value": 30,
+        "display": "30",
+        "note": "Born Sept 1, 1996. Disney Channel at 14, two Emmys by 26. She turned 30 this September."
+      },
+      {
+        "name": "Pedro Pascal",
+        "detail": "The Last of Us, Mandalorian",
+        "value": 51,
+        "display": "51",
+        "note": "Born April 2, 1975. His big break came at 39 as Oberyn Martell on Game of Thrones, so he feels newer than he is."
+      },
+      {
+        "name": "Paul Rudd",
+        "detail": "Ant-Man, Clueless",
+        "value": 57,
+        "display": "57",
+        "note": "Born April 6, 1969. Same age as Jennifer Aniston. He was People's Sexiest Man Alive at 52."
+      },
+      {
+        "name": "Keanu Reeves",
+        "detail": "The Matrix, John Wick",
+        "value": 62,
+        "display": "62",
+        "note": "Born Sept 2, 1964. The Matrix came out when he was 34, and he was 58 when John Wick: Chapter 4 hit theaters."
+      },
+      {
+        "name": "Morgan Freeman",
+        "detail": "Shawshank, Driving Miss Daisy",
+        "value": 89,
+        "display": "89",
+        "note": "Born June 1, 1937. His breakout film came at 49 - Street Smart in 1987, which earned him an Oscar nod at 50."
+      }
+    ],
+    "takeaway": "Paul Rudd is six years older than Pedro Pascal and only five younger than Keanu.",
+    "sources": [
+      "Encyclopaedia Britannica",
+      "People"
+    ]
   }
 ]

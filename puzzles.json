@@ -545,5 +545,57 @@
       "Encyclopaedia Britannica",
       "People"
     ]
+  },
+  {
+    "date": "2026-12-02",
+    "measure": "Top speed",
+    "most": "Fastest",
+    "least": "Slowest",
+    "items": [
+      {
+        "name": "Usain Bolt",
+        "detail": "Peak, 2009 world record",
+        "value": 27.8,
+        "display": "27.8 mph",
+        "note": "Split timing of his 9.58 100 m in Berlin caught him at 44.7 km/h between 60 and 80 m."
+      },
+      {
+        "name": "A grizzly bear",
+        "detail": "Charging, short bursts",
+        "value": 35,
+        "display": "35 mph",
+        "note": "Park Service figures put a charging grizzly at up to 35 mph, uphill or down. That's why you never run."
+      },
+      {
+        "name": "A greyhound",
+        "detail": "Fastest one on record",
+        "value": 41.83,
+        "display": "41.8 mph",
+        "note": "Greyhounds race at better than 35 mph. The record, held by one named Star Title, is 41.83 mph."
+      },
+      {
+        "name": "A cheetah",
+        "detail": "Sprinting after prey",
+        "value": 70,
+        "display": "≈70 mph",
+        "note": "Fastest on land, but it can only hold top speed for about 300 yards - roughly 10 seconds."
+      },
+      {
+        "name": "A peregrine falcon",
+        "detail": "Diving for prey",
+        "value": 200,
+        "display": "≈200 mph",
+        "note": "Its hunting dive, or stoop, tops 200 mph - the fastest animal alive. One trained falcon was clocked at 242 mph."
+      }
+    ],
+    "takeaway": "The fastest human ever would lose a footrace to a charging grizzly bear by about 7 mph.",
+    "sources": [
+      "World Athletics (Berlin 2009 biomechanics)",
+      "National Park Service",
+      "American Kennel Club",
+      "Smithsonian's National Zoo",
+      "National Geographic",
+      "Guinness World Records"
+    ]
   }
 ]

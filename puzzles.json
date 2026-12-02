@@ -597,5 +597,56 @@
       "National Geographic",
       "Guinness World Records"
     ]
+  },
+  {
+    "date": "2026-12-03",
+    "measure": "Elevation",
+    "most": "Highest",
+    "least": "Lowest",
+    "items": [
+      {
+        "name": "Mount Everest",
+        "detail": "Nepal / China",
+        "value": 8849,
+        "display": "8,849 m",
+        "note": "Nepal and China jointly announced 8,848.86 m in 2020 - snow cap included."
+      },
+      {
+        "name": "K2",
+        "detail": "Pakistan / China",
+        "value": 8611,
+        "display": "8,611 m",
+        "note": "Just 238 m short of Everest, but far harder - it was first climbed in winter only in 2021."
+      },
+      {
+        "name": "Denali",
+        "detail": "Alaska",
+        "value": 6190,
+        "display": "6,190 m",
+        "note": "USGS remeasured it at 20,310 ft in 2015. From base to peak it's taller than Everest."
+      },
+      {
+        "name": "Kilimanjaro",
+        "detail": "Tanzania",
+        "value": 5895,
+        "display": "5,895 m",
+        "note": "Africa's highest and the world's highest free-standing mountain - you can hike to the top."
+      },
+      {
+        "name": "Mount Fuji",
+        "detail": "Japan",
+        "value": 3776,
+        "display": "3,776 m",
+        "note": "Japan's highest, and a volcano that last erupted in 1707. More than 200,000 people climb it each summer."
+      }
+    ],
+    "takeaway": "Denali tops Kilimanjaro by nearly 300 m - and measured base to peak, it's taller than Everest.",
+    "sources": [
+      "Survey Department of Nepal",
+      "USGS",
+      "National Park Service",
+      "Guinness World Records",
+      "Geospatial Information Authority of Japan"
+    ]
   }
 ]

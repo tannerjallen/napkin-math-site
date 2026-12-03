@@ -1,5 +1,156 @@
 [
   {
+    "date": "2026-11-18",
+    "measure": "Melting point",
+    "most": "Highest",
+    "least": "Lowest",
+    "scale": "log",
+    "items": [
+      {
+        "name": "Chocolate",
+        "detail": "Plain dark chocolate",
+        "value": 93,
+        "display": "≈93°F",
+        "note": "Cocoa butter melts around 93°F (34°C) - just below body temperature, which is why it melts in your mouth."
+      },
+      {
+        "name": "Table sugar",
+        "detail": "Sucrose",
+        "value": 367,
+        "display": "≈367°F",
+        "note": "Sugar melts and starts breaking down around 367°F (186°C) - just past the 320-340°F where caramel forms."
+      },
+      {
+        "name": "Tin",
+        "detail": "Pure metal",
+        "value": 449,
+        "display": "449°F",
+        "note": "Tin melts at 449°F (231.9°C) - low enough that it's the main metal in solder."
+      },
+      {
+        "name": "Table salt",
+        "detail": "Sodium chloride",
+        "value": 1474,
+        "display": "1,474°F",
+        "note": "Salt melts at 1,474°F (801°C). It dissolves easily in water, but it takes a furnace to melt it."
+      },
+      {
+        "name": "Iron",
+        "detail": "Pure metal",
+        "value": 2800,
+        "display": "2,800°F",
+        "note": "Pure iron melts at about 2,800°F (1,538°C) - more than 1,300°F hotter than melted salt."
+      }
+    ],
+    "takeaway": "Sugar melts on the stovetop; salt needs a furnace - dissolving and melting are very different things.",
+    "sources": [
+      "PubChem (NIH), citing the CRC Handbook, Jefferson Lab and Los Alamos",
+      "American Chemical Society (cocoa butter)"
+    ]
+  },
+  {
+    "date": "2026-11-19",
+    "measure": "Calories",
+    "most": "Most calories",
+    "least": "Fewest calories",
+    "items": [
+      {
+        "name": "Peppermint mocha",
+        "detail": "Starbucks grande, with whip",
+        "value": 440,
+        "display": "440 cal",
+        "note": "Nutrition listings for a Starbucks grande with 2% milk and whipped cream show 440 calories. That's a small meal in a cup."
+      },
+      {
+        "name": "Eggnog",
+        "detail": "One cup, store-bought",
+        "value": 360,
+        "display": "≈360 cal",
+        "note": "Hood Golden Eggnog lists 180 calories per half cup, so a full cup is 360 - milk, cream, sugar and egg yolks."
+      },
+      {
+        "name": "Hot cocoa",
+        "detail": "One 1.38 oz packet, water",
+        "value": 160,
+        "display": "≈160 cal",
+        "note": "A standard Swiss Miss milk chocolate packet stirred into hot water is about 160 calories."
+      },
+      {
+        "name": "A can of Coke",
+        "detail": "12 oz",
+        "value": 140,
+        "display": "140 cal",
+        "note": "Coca-Cola lists 140 calories for a 12 oz can - all from 39 g of sugar."
+      },
+      {
+        "name": "Mulled wine",
+        "detail": "One 6 oz mug",
+        "value": 210,
+        "display": "≈210 cal",
+        "note": "Six ounces of red wine is about 150 calories (USDA); a spoonful of sugar or honey brings a mug to roughly 200-210."
+      }
+    ],
+    "takeaway": "A grande peppermint mocha has about three cans of Coke's worth of calories.",
+    "sources": [
+      "Starbucks nutrition (via FatSecret)",
+      "Hood (eggnog label)",
+      "Swiss Miss (packet label)",
+      "Coca-Cola",
+      "USDA FoodData Central (red wine)"
+    ]
+  },
+  {
+    "date": "2026-11-20",
+    "measure": "Height",
+    "most": "Tallest",
+    "least": "Shortest",
+    "items": [
+      {
+        "name": "The Rockefeller tree",
+        "detail": "NYC, lit Dec 2, 2026",
+        "value": 76,
+        "display": "76 ft",
+        "note": "The 2026 tree is a Norway spruce from West Edmeston, New York - roughly 11 tons, with 50,000+ lights."
+      },
+      {
+        "name": "Christ the Redeemer",
+        "detail": "The statue, Rio de Janeiro",
+        "value": 98,
+        "display": "98 ft",
+        "note": "The statue itself is 30 m (98 ft), standing on an 8 m pedestal on top of Corcovado mountain."
+      },
+      {
+        "name": "Mount Rushmore",
+        "detail": "One president's head",
+        "value": 60,
+        "display": "60 ft",
+        "note": "The National Park Service says each head is about 60 feet tall - Washington's nose alone is 21 feet."
+      },
+      {
+        "name": "The Great Sphinx",
+        "detail": "Giza, Egypt",
+        "value": 66,
+        "display": "≈66 ft",
+        "note": "The Sphinx stands about 20 m (66 ft) tall, carved straight from the limestone bedrock about 4,500 years ago."
+      },
+      {
+        "name": "A giraffe",
+        "detail": "Adult male",
+        "value": 18,
+        "display": "≈18 ft",
+        "note": "The tallest land animal - adult males stand up to about 18 feet, mostly neck and legs."
+      }
+    ],
+    "takeaway": "The 2026 Rockefeller tree is taller than the Great Sphinx and a Mount Rushmore head - but not Christ the Redeemer.",
+    "sources": [
+      "Rockefeller Center",
+      "Britannica / Structurae (Christ the Redeemer)",
+      "National Park Service (Mount Rushmore)",
+      "Getty / Univ. of Memphis (Sphinx)",
+      "San Diego Zoo (giraffe)"
+    ]
+  },
+  {
     "date": "2026-11-21",
     "measure": "How many",
     "most": "Most",

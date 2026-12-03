@@ -71,8 +71,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .measure{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .measure b{font:var(--hw) calc(clamp(40px,11vw,56px)*var(--hs))/1 var(--hand);color:var(--pen)}
 .measure span{font:var(--hw) calc(24px*var(--hs)) var(--hand);white-space:nowrap}
-.timer{height:10px;border:2px solid var(--ink);border-radius:10px 3px 10px 3px;overflow:hidden;margin:8px 0 6px}
-.timer i{display:block;height:100%;background:var(--pen);transform-origin:left}
+.timer{height:10px;border:2px solid var(--ink);border-radius:10px 3px 10px 3px;overflow:hidden;margin:8px 0 6px;
+ /* iOS Safari leaves paint scraps at rounded corners when a transformed child moves inside overflow:hidden - give it its own layer */
+ transform:translateZ(0);-webkit-mask-image:-webkit-radial-gradient(white,black)}
+.timer i{display:block;height:100%;background:var(--pen);transform-origin:left;will-change:transform}
 .timer.low i{background:var(--red)}
 .tip{font:var(--hw) calc(20px*var(--hs))/1.2 var(--hand);color:var(--mute);margin:0 2px 8px;min-height:24px}
 .end-lab{font:var(--hw) calc(20px*var(--hs))/1 var(--hand);margin:0 0 6px 54px;color:var(--ink)}

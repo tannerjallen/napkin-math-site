@@ -648,5 +648,57 @@
       "Guinness World Records",
       "Geospatial Information Authority of Japan"
     ]
+  },
+  {
+    "date": "2026-12-04",
+    "measure": "Locations worldwide",
+    "most": "Most",
+    "least": "Fewest",
+    "scale": "log",
+    "items": [
+      {
+        "name": "McDonald's",
+        "detail": "Restaurants, Sept 2026",
+        "value": 46554,
+        "display": "46,554",
+        "note": "Per its Q3 2026 filing. About 95% are run by franchisees, in more than 100 countries."
+      },
+      {
+        "name": "Starbucks",
+        "detail": "Stores, Sept 2026",
+        "value": 41607,
+        "display": "41,607",
+        "note": "Per its fiscal 2026 results - up 617 in a year despite hundreds of closures. The US alone holds 40%."
+      },
+      {
+        "name": "Walmart",
+        "detail": "Stores, Oct 2026",
+        "value": 11019,
+        "display": "11,019",
+        "note": "Per Walmart's Oct 2026 count, across 19 countries - Sam's Club and Walmart Mexico included."
+      },
+      {
+        "name": "Costco",
+        "detail": "Warehouses, Sept 2026",
+        "value": 939,
+        "display": "939",
+        "note": "Fewer than 1,000 worldwide, but each one rings up over $300 million a year."
+      },
+      {
+        "name": "IKEA",
+        "detail": "Stores, Aug 2026",
+        "value": 519,
+        "display": "519",
+        "note": "Just over 500 stores, big and small, run by 13 franchise groups. The US has about 60 locations."
+      }
+    ],
+    "takeaway": "Starbucks has nearly as many stores as McDonald's - only about 5,000 fewer.",
+    "sources": [
+      "McDonald's Q3 2026 10-Q",
+      "Starbucks FY2026 results",
+      "Walmart location facts",
+      "Costco FY2026 results",
+      "Inter IKEA Group FY26 summary"
+    ]
   }
 ]

@@ -851,5 +851,55 @@
       "Costco FY2026 results",
       "Inter IKEA Group FY26 summary"
     ]
+  },
+  {
+    "date": "2026-12-05",
+    "measure": "Dollars",
+    "most": "Most money",
+    "least": "Least money",
+    "items": [
+      {
+        "name": "Cyber Monday 2026",
+        "detail": "US online sales, one day",
+        "value": 15600000000,
+        "display": "$15.6B",
+        "note": "Adobe tracks checkouts at major US retailers. It was the first single day ever over $15 billion online, up 9.5% on 2025."
+      },
+      {
+        "name": "Black Friday 2026",
+        "detail": "US online sales, one day",
+        "value": 13100000000,
+        "display": "$13.1B",
+        "note": "Adobe again - up 11% on last year. Big, but Cyber Monday still out-spent it by about $2.5 billion."
+      },
+      {
+        "name": "NASA",
+        "detail": "Budget for fiscal 2026",
+        "value": 24438000000,
+        "display": "$24.4B",
+        "note": "NASA's enacted budget for fiscal 2026. The whole space agency runs on about a day and a half of holiday online shopping."
+      },
+      {
+        "name": "Burj Khalifa",
+        "detail": "Cost to build",
+        "value": 1500000000,
+        "display": "$1.5B",
+        "note": "The world's tallest building cost about $1.5 billion when it opened in 2010. Cyber Monday could buy ten of them."
+      },
+      {
+        "name": "Taylor Swift's Eras Tour",
+        "detail": "Total ticket sales, 2023-24",
+        "value": 2077600000,
+        "display": "$2.08B",
+        "note": "The highest-grossing tour ever, per Guinness World Records: 149 shows over 21 months. Still well under one Black Friday."
+      }
+    ],
+    "takeaway": "Americans spent more online on one Monday than seven Eras Tours - and NASA's whole year is less than two Cyber Mondays.",
+    "sources": [
+      "Adobe (Cyber Monday and Black Friday 2026)",
+      "CRS R43419 (NASA FY2026 enacted)",
+      "Emaar via The Globe and Mail (Burj Khalifa)",
+      "Guinness World Records / Billboard Boxscore (Eras Tour)"
+    ]
   }
 ]

@@ -901,5 +901,55 @@
       "Emaar via The Globe and Mail (Burj Khalifa)",
       "Guinness World Records / Billboard Boxscore (Eras Tour)"
     ]
+  },
+  {
+    "date": "2026-12-06",
+    "measure": "Snow per year",
+    "most": "Snowiest",
+    "least": "Least snowy",
+    "items": [
+      {
+        "name": "Buffalo",
+        "detail": "Airport, yearly average",
+        "value": 95.4,
+        "display": "95.4 in",
+        "note": "NOAA's 1991-2020 normal. Lake Erie's lake-effect bands bury Buffalo almost every winter."
+      },
+      {
+        "name": "Anchorage",
+        "detail": "Airport, yearly average",
+        "value": 77.9,
+        "display": "77.9 in",
+        "note": "NOAA's 1991-2020 normal. Alaska's biggest city gets a lot of snow - just not Buffalo-level snow."
+      },
+      {
+        "name": "Minneapolis",
+        "detail": "Airport, yearly average",
+        "value": 51.2,
+        "display": "51.2 in",
+        "note": "NOAA's 1991-2020 normal. Minneapolis is famously cold, but often too cold and dry for really big snowfalls."
+      },
+      {
+        "name": "Boston",
+        "detail": "Airport, yearly average",
+        "value": 49.2,
+        "display": "49.2 in",
+        "note": "NOAA's 1991-2020 normal. Nor'easters can dump feet at once, which pulls Boston close to Minneapolis."
+      },
+      {
+        "name": "Chicago",
+        "detail": "O'Hare, yearly average",
+        "value": 38.4,
+        "display": "38.4 in",
+        "note": "NOAA's 1991-2020 normal. The Windy City gets less snow than its reputation suggests."
+      }
+    ],
+    "takeaway": "Buffalo out-snows Anchorage, Alaska - and Boston gets almost as much snow as Minneapolis.",
+    "sources": [
+      "NOAA NCEI 1991-2020 climate normals (airport stations)",
+      "NWS Buffalo",
+      "NWS Chicago",
+      "Minnesota DNR State Climatology Office"
+    ]
   }
 ]

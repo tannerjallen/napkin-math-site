@@ -560,10 +560,11 @@ $('vsBtn').addEventListener('click',()=>{
   if(crowd===null)watchCrowd(P[d],sb('rpc/crowd_stats',{p_date:P[d].date}).catch(()=>null)); // last try failed: ask again
   fillVs();const v=$('vs');if(v.showModal&&!v.open)try{v.showModal()}catch(e){}});
 $('vsOk').addEventListener('click',()=>$('vs').close());
-// close on a tap outside the card (a tap on the card's own padding also targets the dialog, so check the box)
-$('vs').addEventListener('click',e=>{const v=$('vs');if(e.target!==v)return;const b=v.getBoundingClientRect();
-  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)v.close()});
-$('gate').addEventListener('click',e=>{if(e.target===$('gate')){$('gate').close();nudgeShare()}});
+// a tap outside a dialog box closes it; a tap on the box's own padding also targets the dialog, so check the box
+const outside=(e,el)=>{if(e.target!==el)return false;const b=el.getBoundingClientRect();
+  return e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom};
+$('vs').addEventListener('click',e=>{if(outside(e,$('vs')))$('vs').close()});
+$('gate').addEventListener('click',e=>{if(outside(e,$('gate'))){$('gate').close();nudgeShare()}});
 $('go').disabled=true;
 const getP=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
 (BASE?getP(BASE+'puzzles.json').catch(()=>getP('puzzles.json')):getP('puzzles.json'))

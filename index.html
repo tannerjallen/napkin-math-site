@@ -107,16 +107,27 @@ button{font:inherit;color:inherit;cursor:pointer}
 .verdict{font:var(--hw) calc(28px*var(--hs))/1.05 var(--hand);margin:14px 0 4px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .acts #copy{flex:1 1 100%}
-.tmrw{margin:16px 0 0;padding:12px 8px;border-top:2px dashed var(--mute);border-bottom:2px dashed var(--mute);text-align:center}
+.tmrw{margin:18px 0 0;padding:14px 8px 0;border-top:2px dashed var(--mute);text-align:center}
 .tmrw p{font:var(--hw) calc(25px*var(--hs))/1.1 var(--hand);margin:0 0 6px}
+.streak{font:var(--hw) calc(22px*var(--hs))/1.1 var(--hand);margin:0 0 10px}
+.streak b{color:var(--red)}
+.streak small{display:block;font:13px/1.4 Inter,sans-serif;color:var(--mute);margin-top:2px}
+#stk{margin:-8px 0 14px}
 .cd{display:flex;flex-direction:column;align-items:center;line-height:1.05}
 .cd small{font:var(--hw) calc(19px*var(--hs)) var(--hand);color:var(--mute)}
 .cd b{font:var(--hw) calc(42px*var(--hs)) var(--hand);color:var(--ink);font-variant-numeric:tabular-nums}
-.oldrow{flex:1 1 100%;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.oldrow small{color:var(--mute);font-size:14px}
+.oldrow{flex:1 1 100%;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.oldrow .btn{flex:1 1 0;min-width:0;padding:0 8px;font-size:calc(21px*var(--hs))}
+.oldrow small{flex:1 1 100%;color:var(--mute);font-size:14px}
+#vs p{margin:0 0 8px}#vs b{font-weight:600}
+.vs-t{width:100%;border-collapse:collapse;margin:4px 0 12px;font-size:14px}
+.vs-t th{font-weight:400;color:var(--mute);font-size:12px;text-align:right;padding:0 0 4px 8px}
+.vs-t td{padding:5px 0 5px 8px;border-top:1px dashed var(--mute);text-align:right;white-space:nowrap}
+.vs-t td:first-child{text-align:left;white-space:normal;padding-left:0}
+.vs-t tr.mis td{color:var(--red)}
 .oldrow .locked{border-style:dashed}
-#gate{max-width:min(90vw,360px);padding:20px 20px 18px;border:2px solid var(--ink);border-radius:18px 6px 20px 8px/8px 20px 6px 18px;background:var(--paper);color:var(--ink);box-shadow:3px 4px 0 var(--ink)}
-#gate::backdrop{background:rgba(0,0,0,.35)}
+#gate,#vs{max-width:min(90vw,360px);padding:20px 20px 18px;border:2px solid var(--ink);border-radius:18px 6px 20px 8px/8px 20px 6px 18px;background:var(--paper);color:var(--ink);box-shadow:3px 4px 0 var(--ink)}
+#gate::backdrop,#vs::backdrop{background:rgba(0,0,0,.35)}
 .gate-h{font:var(--hw) calc(30px*var(--hs))/1.05 var(--hand);margin:0 0 8px}
 .cd a{font:var(--hw) calc(22px*var(--hs))/1.1 var(--hand);color:var(--red)}
 details{margin-top:18px;border-top:2px dashed var(--mute);padding-top:12px}
@@ -148,6 +159,7 @@ textarea{width:100%;font:15px/1.4 Inter,sans-serif;border:2px solid var(--ink);b
       <li>Most at the top, least at the bottom</li>
     </ul>
     <p class="small muted" id="days" style="margin:0 0 14px"></p>
+    <p class="streak" id="stk" hidden></p>
     <div class="testbar" id="testbar" hidden>
       <p><b>Test mode</b> - local only. Plays aren't saved.</p>
       <label>Play as if today is <select id="tsel"></select></label>
@@ -171,17 +183,17 @@ textarea{width:100%;font:15px/1.4 Inter,sans-serif;border:2px solid var(--ink);b
     <div class="lockrow" id="lockrow"><button class="btn wide" id="lock">Lock in my order</button></div>
 
     <div class="result" id="result" hidden>
-      <div class="scoreline"><div class="big" id="score"></div><div><div class="grid" id="grid"></div><div class="small muted" style="margin-top:6px" id="brk"></div></div></div>
+      <div class="scoreline"><div class="big" id="score"></div><div class="grid" id="grid"></div></div>
       <p class="verdict" id="verdict"></p>
-      <p class="small muted" id="crowd"></p>
-      <div class="tmrw"><p id="tmrwTxt"></p><div class="cd" id="cd"></div></div>
+      <p class="take" id="take"></p>
       <div class="acts">
         <button class="btn" id="copy">Copy result</button>
-        <div class="oldrow"><button class="btn ghost" id="other">Play an old napkin</button><small id="otherCap">Past days, just for practice</small></div>
+        <div class="oldrow"><button class="btn ghost" id="other">Play an old napkin</button><button class="btn ghost" id="vsBtn">Vs. the crowd</button><small id="otherCap">Past days, just for practice</small></div>
       </div>
       <textarea id="shareTxt" rows="4" readonly hidden aria-label="Share text"></textarea>
       <dialog id="gate" aria-labelledby="gateH"><p class="gate-h" id="gateH">Unlock old napkins</p><p id="gateTxt"></p><button class="btn wide" id="gateOk">Got it</button></dialog>
-      <p class="take" id="take"></p>
+      <dialog id="vs" aria-labelledby="vsH"><p class="gate-h" id="vsH">You vs. the crowd</p><div id="vsBody"></div><button class="btn wide" id="vsOk">Close</button></dialog>
+      <div class="tmrw"><p class="streak" id="streak" hidden></p><div class="cd" id="cd"></div></div>
       <details>
         <summary>Show me the (napkin) math!</summary>
         <div id="ruler" style="margin-top:10px"></div>
@@ -206,12 +218,13 @@ const LINK=TEST?LIVE:/claude|anthropic/.test(location.hostname)?ARTIFACT:locatio
 const BASE=/\/$|\.html?$/.test(location.pathname)?'':(location.pathname.split('/').pop()+'/');
 const LAUNCH='2026-11-26';
 // Supabase (public URL + anon/publishable key - safe in the page; the database only lets this key add plays and read crowd stats).
-// Leave blank to run without a backend: plays aren't saved and crowd numbers stay simulated.
+// Leave blank to run without a backend: plays aren't saved and the crowd card says the numbers aren't available.
 const SB_URL='https://pkyebdxkphepndheonlr.supabase.co',SB_KEY='sb_publishable_PZATTl5kAtGX2S25Q6jNWQ_OfeCbDhs';
-const MIN_CROWD=20; // real crowd stats show once a day has this many first plays
+const MIN_CROWD=5; // the crowd card shows real stats once a day has this many first plays, so early players don't just see their own result
 const PID=(()=>{try{let v=localStorage.getItem('nm_pid');if(!v){v=crypto.randomUUID();localStorage.setItem('nm_pid',v)}return v}catch(e){try{return crypto.randomUUID()}catch(_){return null}}})();
 function sb(path,body){
-  if(TEST||!SB_URL||!SB_KEY||!PID)return Promise.reject(new Error('no backend'));
+  // test mode never writes; it may read crowd stats so playtests show the real numbers
+  if((TEST&&path!=='rpc/crowd_stats')||!SB_URL||!SB_KEY||!PID)return Promise.reject(new Error('no backend'));
   const h={apikey:SB_KEY,'Content-Type':'application/json'};if(SB_KEY.startsWith('eyJ'))h.Authorization='Bearer '+SB_KEY;
   const ac=new AbortController();setTimeout(()=>ac.abort(),5000);
   return fetch(SB_URL.replace(/\/$/,'')+'/rest/v1/'+path,{method:'POST',headers:{...h,Prefer:'return=minimal'},body:JSON.stringify(body),signal:ac.signal})
@@ -254,14 +267,12 @@ function adapt(j){
   // No rules about where items may start - any rule would leak hints about the answer.
   const order=tr.slice();
   for(let i=order.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
-  // simulated crowd until the backend exists: average rank (1 = least) with seeded noise
-  tr.forEach((id,k)=>{items[id].c=Math.min(5,Math.max(1,(5-k)+(r()-.5)*2.4))});
-  return {draft:!!j._draft,next:j.next||null,date:j.date,m:j.measure,lo:j.least,hi:j.most,scale,exact:5+Math.floor(r()*14),items,order,take:j.takeaway,src:(j.sources||[]).join('; ')};
+  return {draft:!!j._draft,next:j.next||null,date:j.date,m:j.measure,lo:j.least,hi:j.most,scale,items,order,take:j.takeaway,src:(j.sources||[]).join('; ')};
 }
 const fmtDate=s=>new Date(s+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'});
 const $=id=>document.getElementById(id),T=60000,N=5;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let d=0,order=[],sel=null,raf=0,t0=0,locked=true,res=[],pts=0,crowdP=null;
+let d=0,order=[],sel=null,raf=0,t0=0,locked=true,res=[],pts=0,crowdP=null,mineLast=[],crowd=null;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const wait=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
 const show=id=>['start','game'].forEach(s=>$(s).hidden=s!==id);
@@ -274,7 +285,28 @@ const pop=el=>RM?null:el.animate([{transform:'scale(1)'},{transform:'scale(1.06)
 const loadDone=()=>{try{return JSON.parse(localStorage.getItem('nm_done'))||{}}catch(e){return {}}};
 const doneOrder=p=>{const o=isDaily(p)?loadDone()[p.date]:null;return Array.isArray(o)&&o.length===N?o:null};
 function markDone(p,mine){if(!isDaily(p))return;try{const x=loadDone();x[p.date]=mine;localStorage.setItem('nm_done',JSON.stringify(x))}catch(e){}}
-function grade(mine,tr){res=mine.map((id,k)=>{const off=Math.abs(tr.indexOf(id)-k);return off===0?'y':off===1?'h':'o'});pts=res.reduce((a,r)=>a+(r==='y'?2:r==='h'?1:0),0)}
+// streak: consecutive daily puzzles finished, read from nm_done. Counts days played, not scores, so it needs no
+// server-side answers. Lives only in this browser - never sent to Supabase or put in the share text.
+function streaks(){
+  const done=loadDone(),t=today(),ds=[...new Set(P.filter(q=>q.date>=LAUNCH&&q.date<=t).map(q=>q.date))].sort();
+  let best=0,run=0;for(const x of ds){run=done[x]?run+1:0;if(run>best)best=run}
+  // today counts once played; until then the streak is still alive through the last puzzle day
+  let cur=0,i=ds.length-1;if(i>=0&&ds[i]===t&&!done[t])i--;
+  for(;i>=0&&done[ds[i]];i--)cur++;
+  return {cur,best,todayDone:!!done[t]};
+}
+const dayWord=n=>n===1?'1 day':n+' days';
+function streakUI(){
+  const s=streaks(),r=$('streak'),st=$('stk'),p=P[d];
+  // results: shown once today's daily is done
+  r.hidden=!s.todayDone;
+  if(s.todayDone)r.innerHTML=(s.cur>1?`Streak: <b>${s.cur} days</b> in a row`:'Streak: <b>day 1</b>')
+    +(s.best>s.cur?`<small>Best: ${dayWord(s.best)}</small>`:'');
+  // start screen: a streak waiting on today's play
+  st.hidden=!(p&&isDaily(p)&&!s.todayDone&&s.cur>0);
+  if(!st.hidden)st.innerHTML=`Streak: <b>${dayWord(s.cur)}</b><small>Play today’s napkin to keep it going.</small>`;
+}
+function grade(mine,tr){mineLast=mine;res=mine.map((id,k)=>{const off=Math.abs(tr.indexOf(id)-k);return off===0?'y':off===1?'h':'o'});pts=res.reduce((a,r)=>a+(r==='y'?2:r==='h'?1:0),0)}
 function markCards(mine,tr,anim){
   tr.forEach((id,k)=>{
     const c=cardEl(id),yk=mine.indexOf(id),off=Math.abs(yk-k);
@@ -308,10 +340,10 @@ function testPanel(){
     $('tanswer').innerHTML=truth(p).map(id=>`<li>${esc(p.items[id].l)} - ${esc(p.items[id].t)}</li>`).join('');
   };
   sel.value=d;sel.onchange=pick;$('tans').onchange=()=>$('tanswer').hidden=!$('tans').checked;
-  $('tforget').onclick=()=>{try{localStorage.removeItem('nm_done');localStorage.removeItem('nm_unlock')}catch(e){}unlockMem=false;$('tforget').textContent='Forgotten - you can replay'};
+  $('tforget').onclick=()=>{try{localStorage.removeItem('nm_done');localStorage.removeItem('nm_unlock')}catch(e){}unlockMem=false;streakUI();$('tforget').textContent='Forgotten - you can replay'};
   $('testbar').hidden=false;pick();
 }
-function days(){const p=P[d];$('days').textContent=p?`${isDaily(p)?'Today, '+tag(p):tag(p)} · ${p.m}`:'';$('goHow').textContent=p?howTo(p):'';$('goTxt').textContent=!p?'Play':!isDaily(p)?'Play this old napkin':doneOrder(p)?'See how you did today':'Play today’s napkin'}
+function days(){streakUI();const p=P[d];$('days').textContent=p?`${isDaily(p)?'Today, '+tag(p):tag(p)} · ${p.m}`:'';$('goHow').textContent=p?howTo(p):'';$('goTxt').textContent=!p?'Play':!isDaily(p)?'Play this old napkin':doneOrder(p)?'See how you did today':'Play today’s napkin'}
 // "Order from longest ago to most recent"; generic ends (Most/Highest...) also name the measure
 function howTo(p){const hi=p.hi.toLowerCase(),lo=p.lo.toLowerCase(),gen=/^(most|fewest|least|highest|lowest)$/;return gen.test(hi)||gen.test(lo)?`Order the items by ${p.m.toLowerCase()}, ${hi} to ${lo}`:`Order the items from ${hi} to ${lo}`}
 function build(){
@@ -363,7 +395,7 @@ async function lock(timeout){
   grade(mine,tr);markDone(p,mine);ev('finish',timeout?'timeout':'lock');
   // save the play, then fetch crowd stats (which include it); never blocks the game
   crowdP=sb('plays',{puzzle_date:p.date,submitted:mine,score:pts,time_s:Math.round(taken/100)/10,player_id:PID,is_daily:isDaily(p)})
-    .then(()=>sb('rpc/crowd_stats',{p_date:p.date})).catch(()=>null);
+    .catch(()=>null).then(()=>sb('rpc/crowd_stats',{p_date:p.date})).catch(()=>null);
   $('lockrow').hidden=true;$('timer').hidden=true;$('secs').hidden=true;
   $('tip').textContent=timeout?'Time’s up! Checking…':'Checking…';
   const cards=[...$('list').querySelectorAll('.card')];
@@ -390,7 +422,7 @@ async function lock(timeout){
 let cdTimer=0;
 function countdown(){
   clearInterval(cdTimer);
-  $('cd').innerHTML='<small>Tomorrow’s napkin in</small><b id="cdT"></b>';
+  $('cd').innerHTML='<small>Play tomorrow’s napkin in</small><b id="cdT"></b>';
   const pad=x=>String(x).padStart(2,'0');
   const tickCd=()=>{
     const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),s=Math.floor((m-n)/1000);
@@ -411,18 +443,10 @@ function gateUI(){
 }
 function results(p,tr){
   $('score').textContent=`${pts}/10`;$('grid').textContent=gridTxt();
-  const E=res.filter(r=>r==='y').length,H=res.filter(r=>r==='h').length;$('brk').textContent=`${E} exact (2 pts each) · ${H} one off (1 pt each)`;
   $('verdict').textContent=pts===10?'Perfect. Frame this napkin.':pts>=7?'So close. Nice work.':pts>=4?'Close-ish. The trap got you.':'Rough one. Tomorrow’s a fresh napkin.';
-  // crowd line: simulated numbers until the day has MIN_CROWD real first plays, then real ones
-  const mis=tr.map((id,k)=>({id,gap:Math.abs((N+1-p.items[id].c)-(k+1))})).sort((a,b)=>b.gap-a.gap)[0];
-  $('crowd').textContent=`${p.exact}% of players got the exact order. Most misplaced: ${p.items[mis.id].l}.`;
-  const mineP=crowdP;
-  if(mineP)mineP.then(st=>{
-    if(!st||st.plays<MIN_CROWD||mineP!==crowdP)return;
-    const pct=Math.round(100*st.perfect/st.plays),ap=st.avg_pos||{};
-    const worst=tr.map((id,k)=>({id,gap:ap[id]==null?-1:Math.abs(ap[id]-(k+1))})).sort((a,b)=>b.gap-a.gap)[0];
-    $('crowd').textContent=`${pct}% of ${st.plays.toLocaleString()} players got the exact order. Most misplaced: ${p.items[worst.id].l}.`;
-  });
+  // crowd card ("Vs. the crowd"): real first plays only (crowd_stats). 'loading' until it answers; null if it can't.
+  // pos = average spot from the top (1 = most) for each item
+  watchCrowd(p,crowdP||Promise.resolve(null));
   const vals=p.items.map(i=>i.v),mx=Math.max(...vals),mn=Math.min(...vals);
   const w=v=>p.scale==='log'?(8+92*(Math.log10(v)-Math.log10(mn))/(Math.log10(mx)-Math.log10(mn))):(100*v/mx);
   $('ruler').innerHTML=tr.map(id=>{const it=p.items[id];return `<div class="row"><div class="rl"><span>${esc(it.l)}</span><b>${esc(it.t)}</b></div><div class="bar"><i style="width:${w(it.v).toFixed(1)}%"></i></div></div>`}).join('');
@@ -430,10 +454,7 @@ function results(p,tr){
   $('notes').innerHTML=tr.map(id=>{const it=p.items[id];return `<dt>${esc(it.l)} - ${esc(it.t)}</dt><dd>${esc(it.n)}</dd>`}).join('');
   $('take').textContent=p.take;$('src').textContent='Sources: '+p.src;
   $('shareTxt').hidden=true;$('copy').textContent=NATIVE?'Share result':'Copy result';
-  const todayP=P.find(q=>q.date===today()),dailyDone=!!(todayP&&isDaily(todayP)&&doneOrder(todayP));
-  $('tmrwTxt').textContent=isDaily(p)?'That’s today’s napkin. Come back tomorrow for a fresh one.'
-    :dailyDone?'That was an old napkin, just for practice. Fresh one tomorrow.':'That was an old napkin, just for practice.';
-  gateUI();
+  gateUI();streakUI();
   $('result').hidden=false;countdown();
   if(!RM)$('result').animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:400,easing:'ease-out'});
   setTimeout(()=>$('result').scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'}),50);
@@ -510,6 +531,38 @@ function openGate(){
   nudgeShare();
 }
 $('gateOk').addEventListener('click',()=>{$('gate').close();nudgeShare()});
+function watchCrowd(p,pr){
+  crowdP=pr;crowd='loading';
+  pr.then(st=>{
+    if(pr!==crowdP)return;
+    const ap=st&&st.avg_pos||{};
+    crowd=st&&st.plays>=MIN_CROWD?{plays:+st.plays,perfect:+st.perfect,avg:st.avg_score==null?null:+st.avg_score,pos:p.items.map((_,id)=>ap[id]==null?null:+ap[id])}:st?{plays:0}:null;
+    if($('vs').open)fillVs();
+  });
+}
+// "Vs. the crowd": the player's spots next to everyone's average spots, in the real order
+function fillVs(){
+  const p=P[d],c=crowd;if(!p)return;
+  const you=`<p>You scored <b>${pts}/10</b>.</p>`;
+  if(c==='loading'){$('vsBody').innerHTML=you+'<p class="muted">Checking the crowd…</p>';return}
+  if(!c){$('vsBody').innerHTML=you+'<p class="muted">Couldn’t reach the crowd’s numbers right now. Try again in a bit.</p>';return}
+  if(!c.plays){$('vsBody').innerHTML=you+'<p class="muted">The crowd’s numbers aren’t in yet. Check back later.</p>';return}
+  const tr=truth(p),ok=tr.filter(id=>c.pos[id]!=null);
+  const mis=ok.length?ok.map(id=>({id,gap:Math.abs(c.pos[id]-(tr.indexOf(id)+1))})).sort((a,b)=>b.gap-a.gap)[0].id:null;
+  $('vsBody').innerHTML=you
+    // percentages only - never say how many people played
+    +`<p><b>${Math.round(100*c.perfect/c.plays)}%</b> of players got the exact order.${c.avg!=null?` Average score: <b>${c.avg.toFixed(1)}/10</b>.`:''}</p>`
+    +`<table class="vs-t"><tr><th></th><th>You</th><th>Everyone</th></tr>`
+    +tr.map((id,k)=>`<tr${id===mis?' class="mis"':''}><td>${k+1}. ${esc(p.items[id].l)}</td><td>#${mineLast.indexOf(id)+1}</td><td>${c.pos[id]==null?'-':'#'+c.pos[id].toFixed(1)}</td></tr>`).join('')
+    +`</table><p class="small muted">“Everyone” is the average spot players gave it, from each player’s first try.${mis!=null?` Most misplaced: ${esc(p.items[mis].l)}.`:''}</p>`;
+}
+$('vsBtn').addEventListener('click',()=>{
+  if(crowd===null)watchCrowd(P[d],sb('rpc/crowd_stats',{p_date:P[d].date}).catch(()=>null)); // last try failed: ask again
+  fillVs();const v=$('vs');if(v.showModal&&!v.open)try{v.showModal()}catch(e){}});
+$('vsOk').addEventListener('click',()=>$('vs').close());
+// close on a tap outside the card (a tap on the card's own padding also targets the dialog, so check the box)
+$('vs').addEventListener('click',e=>{const v=$('vs');if(e.target!==v)return;const b=v.getBoundingClientRect();
+  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)v.close()});
 $('gate').addEventListener('click',e=>{if(e.target===$('gate')){$('gate').close();nudgeShare()}});
 $('go').disabled=true;
 const getP=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});

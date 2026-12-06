@@ -69,8 +69,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .rules{margin:10px 0;padding-left:1.2em}.rules li{margin:4px 0}
 .measure{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.measure b{font:var(--hw) calc(clamp(40px,11vw,56px)*var(--hs))/1 var(--hand);color:var(--pen)}
+.measure b{font:var(--hw) calc(clamp(40px,11vw,56px)*var(--hs))/1 var(--hand);color:var(--pen);text-wrap:balance}
 .measure span{font:var(--hw) calc(24px*var(--hs)) var(--hand);white-space:nowrap}
+/* fixed width, and keeps its space when hidden, so a long measure name never re-wraps as the seconds tick down or at the reveal */
+.measure span{flex:none;min-width:2.4em;text-align:right;font-variant-numeric:tabular-nums}
+.measure span[hidden]{display:inline!important;visibility:hidden}
 .timer{height:10px;border:2px solid var(--ink);border-radius:10px 3px 10px 3px;overflow:hidden;margin:8px 0 6px;
  /* iOS Safari leaves paint scraps at rounded corners when a transformed child moves inside overflow:hidden - give it its own layer */
  transform:translateZ(0);-webkit-mask-image:-webkit-radial-gradient(white,black)}

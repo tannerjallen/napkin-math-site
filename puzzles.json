@@ -954,53 +954,50 @@
   },
   {
     "date": "2026-12-07",
-    "measure": "Lifespan",
-    "most": "Longest",
-    "least": "Shortest",
+    "measure": "How many (Pearl Harbor)",
+    "most": "Most",
+    "least": "Fewest",
     "items": [
       {
-        "name": "A pet hamster",
-        "detail": "Syrian hamster",
-        "value": 2.5,
-        "display": "≈2-3 years",
-        "note": "Syrian hamsters typically live about 2 to 3 years, per pet-care guides - some vets say closer to 2."
+        "name": "Americans killed",
+        "detail": "Military and civilian",
+        "value": 2403,
+        "display": "2,403",
+        "note": "The Naval History and Heritage Command counts 2,403 Americans killed on Dec. 7, 1941, including 68 civilians."
       },
       {
-        "name": "A pet dog",
-        "detail": "All breeds, typical",
-        "value": 12,
-        "display": "≈10-13 years",
-        "note": "A study of 584,734 UK dogs found medians around 12 years; small breeds tend to outlive big ones by several years."
+        "name": "USS Arizona's crew lost",
+        "detail": "One battleship",
+        "value": 1177,
+        "display": "1,177",
+        "note": "1,177 sailors and Marines died when Arizona's forward magazine exploded. Over 900 are still aboard, beneath the memorial (NPS)."
       },
       {
-        "name": "A pet cat",
-        "detail": "Indoor, typical",
-        "value": 14,
-        "display": "≈14 years",
-        "note": "A large study of cats in England found a median age at death of 14. Studies disagree on whether cats outlive dogs."
+        "name": "Japanese planes in the attack",
+        "detail": "Across both attack waves",
+        "value": 353,
+        "display": "353",
+        "note": "Six carriers launched 353 planes in two waves; the first struck at 7:55 a.m. All but 29 flew back to their carriers (NHHC, NPS)."
       },
       {
-        "name": "A horse",
-        "detail": "Domestic, typical",
-        "value": 28,
-        "display": "≈25-30 years",
-        "note": "Domestic horses typically live 25 to 30 years, and some make it past 40, per UC Davis vets."
+        "name": "US planes destroyed",
+        "detail": "Army and Navy",
+        "value": 188,
+        "display": "188",
+        "note": "188 Army, Navy and Marine planes were destroyed, most caught parked wingtip to wingtip on the ground (Naval History and Heritage Command)."
       },
       {
-        "name": "A macaw",
-        "detail": "Blue-and-gold, as a pet",
-        "value": 50,
-        "display": "≈50 years",
-        "note": "With good care, large macaws can live 50 years or more - some owners leave them in their wills."
+        "name": "Japanese killed",
+        "detail": "Aircrew and sub crews",
+        "value": 64,
+        "display": "64",
+        "note": "About 64: 55 airmen from the 29 planes Japan lost, plus 9 midget-sub crew (NPS). No kamikazes - those began in October 1944."
       }
     ],
-    "takeaway": "A macaw bought in your twenties could outlive you - and four dogs in a row.",
+    "takeaway": "One ship, the USS Arizona, holds nearly half of the Americans killed at Pearl Harbor. Japan lost about 64 men.",
     "sources": [
-      "VCA Animal Hospitals (macaw)",
-      "O'Neill et al., J Feline Med Surg 2015 (cat)",
-      "McMillan et al., Sci Rep 2024 (dog)",
-      "UC Davis CEH / PetMD (horse)",
-      "Petco / Chewy (hamster)"
+      "Naval History and Heritage Command",
+      "National Park Service"
     ]
   }
 ]

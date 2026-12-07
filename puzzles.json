@@ -999,5 +999,54 @@
       "Naval History and Heritage Command",
       "National Park Service"
     ]
+  },
+  {
+    "date": "2026-12-08",
+    "measure": "Time married to Henry VIII",
+    "most": "Longest marriage",
+    "least": "Shortest marriage",
+    "items": [
+      {
+        "name": "Catherine Parr",
+        "detail": "Remarried, died after a birth",
+        "value": 1296,
+        "display": "3 yr 6 mo",
+        "note": "Married July 12, 1543, until Henry died Jan. 28, 1547. She remarried within months and died after giving birth in 1548."
+      },
+      {
+        "name": "Anne Boleyn",
+        "detail": "Beheaded by sword",
+        "value": 1208,
+        "display": "3 yr 4 mo",
+        "note": "Married Jan. 25, 1533. The marriage was annulled May 17, 1536, two days before a French swordsman beheaded her at the Tower."
+      },
+      {
+        "name": "Catherine Howard",
+        "detail": "Beheaded by axe",
+        "value": 565,
+        "display": "1 yr 7 mo",
+        "note": "Married July 28, 1540, the day Thomas Cromwell was executed. Never annulled - she was beheaded Feb. 13, 1542, at an age somewhere between about 17 and 24."
+      },
+      {
+        "name": "Jane Seymour",
+        "detail": "Died after giving birth",
+        "value": 512,
+        "display": "1 yr 5 mo",
+        "note": "Married May 30, 1536, 11 days after Anne Boleyn's death. Died Oct. 24, 1537, 12 days after giving birth to the future Edward VI."
+      },
+      {
+        "name": "Anne of Cleves",
+        "detail": "Outlived all his other wives",
+        "value": 185,
+        "display": "6 months",
+        "note": "Married Jan. 6, 1540, annulled July 9. She got houses, an income and the title of the King's Sister, and lived until 1557."
+      }
+    ],
+    "takeaway": "Henry's first marriage, to Catherine of Aragon, lasted 24 years - more than twice as long as these five put together.",
+    "sources": [
+      "Historic Royal Palaces",
+      "Encyclopaedia Britannica",
+      "Royal Collection Trust"
+    ]
   }
 ]

@@ -1048,5 +1048,55 @@
       "Encyclopaedia Britannica",
       "Royal Collection Trust"
     ]
+  },
+  {
+    "date": "2026-12-09",
+    "measure": "Caffeine",
+    "most": "Most caffeine",
+    "least": "Least caffeine",
+    "items": [
+      {
+        "name": "Dunkin' coffee",
+        "detail": "Medium hot, 14 oz",
+        "value": 210,
+        "display": "210 mg",
+        "note": "A medium hot Original Blend is 14 oz and about 210 mg. Dunkin' calls its caffeine figures estimates, since every brew varies."
+      },
+      {
+        "name": "Red Bull",
+        "detail": "8.4 oz can",
+        "value": 80,
+        "display": "80 mg",
+        "note": "Red Bull lists 80 mg per 8.4 oz can and says that's about the same as a cup of home-brewed coffee."
+      },
+      {
+        "name": "Mountain Dew",
+        "detail": "12 oz can",
+        "value": 54,
+        "display": "54 mg",
+        "note": "About 54 mg per 12 oz can, per its label - the most of the big-name regular sodas."
+      },
+      {
+        "name": "Diet Coke",
+        "detail": "12 oz can",
+        "value": 46,
+        "display": "46 mg",
+        "note": "Coca-Cola lists 46 mg per 12 oz can - more than regular Coke's 34 mg."
+      },
+      {
+        "name": "Dr Pepper",
+        "detail": "12 oz can",
+        "value": 41,
+        "display": "41 mg",
+        "note": "About 41 mg per 12 oz can (some counts say 42). Still behind Diet Coke."
+      }
+    ],
+    "takeaway": "A medium Dunkin' coffee has about as much caffeine as two and a half cans of Red Bull.",
+    "sources": [
+      "Red Bull",
+      "Coca-Cola",
+      "Caffeine Informer",
+      "Product labels"
+    ]
   }
 ]

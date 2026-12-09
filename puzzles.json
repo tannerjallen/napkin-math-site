@@ -1098,5 +1098,53 @@
       "Caffeine Informer",
       "Product labels"
     ]
+  },
+  {
+    "date": "2026-12-10",
+    "measure": "Beer shipped in 2025",
+    "most": "Most",
+    "least": "Least",
+    "items": [
+      {
+        "name": "Michelob Ultra",
+        "detail": "Light lager",
+        "value": 14.7,
+        "display": "14.7M barrels",
+        "note": "Beer Marketer's Insights estimates 14.7 million barrels in 2025, up 5%. The first full year it finished as America's No. 1 beer by volume."
+      },
+      {
+        "name": "Modelo Especial",
+        "detail": "Mexican lager",
+        "value": 14.4,
+        "display": "14.4M barrels",
+        "note": "About 14.4 million barrels, down about 5% (Beer Marketer's Insights). Still No. 1 in dollars, since it costs about $7 more per case."
+      },
+      {
+        "name": "Bud Light",
+        "detail": "Light lager",
+        "value": 13.6,
+        "display": "13.6M barrels",
+        "note": "Beer Marketer's Insights: down to 13.6 million barrels in 2025, still falling at a double-digit pace. It had been No. 1 since 2001."
+      },
+      {
+        "name": "Coors Light",
+        "detail": "Light lager",
+        "value": 12.65,
+        "display": "12.65M barrels",
+        "note": "Beer Marketer's Insights estimates 12.65 million barrels in 2025, down 6.6%."
+      },
+      {
+        "name": "Miller Lite",
+        "detail": "Pilsner",
+        "value": 11,
+        "display": "≈11M barrels (est.)",
+        "note": "Our estimate: about 11 million barrels. Beer Marketer's Insights says it fell by mid-to-high single digits in 2025 but doesn't publish the total."
+      }
+    ],
+    "takeaway": "Happy National Lager Day. Michelob Ultra is America's No. 1 beer by volume now - Bud Light held that spot from 2001.",
+    "sources": [
+      "Beer Marketer's Insights (Mar. 2026)",
+      "Circana via CNN"
+    ]
   }
 ]

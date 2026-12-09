@@ -1,5 +1,101 @@
 [
   {
+    "date": "2026-11-16",
+    "measure": "US immigration method",
+    "most": "Most green cards",
+    "least": "Fewest green cards",
+    "items": [
+      {
+        "name": "Citizens' close family",
+        "detail": "Spouses, kids, parents",
+        "value": 672240,
+        "display": "672K",
+        "note": "DHS counts 672,240 immediate relatives of US citizens in fiscal 2024 - about half of all new green cards. There's no yearly cap."
+      },
+      {
+        "name": "Refugees and asylees",
+        "detail": "Fled persecution",
+        "value": 219850,
+        "display": "220K",
+        "note": "219,850 refugees and asylees already living in the US got green cards in fiscal 2024 (DHS)."
+      },
+      {
+        "name": "Other family ties",
+        "detail": "Siblings, residents' families",
+        "value": 188190,
+        "display": "188K",
+        "note": "188,190 in fiscal 2024 (DHS): green-card holders' spouses and kids, citizens' siblings and adult kids. Yearly caps mean waits of 20+ years."
+      },
+      {
+        "name": "Job-based",
+        "detail": "Sponsored by an employer",
+        "value": 171120,
+        "display": "171K",
+        "note": "171,120 in fiscal 2024 (DHS), counting workers' spouses and children."
+      },
+      {
+        "name": "Diversity lottery",
+        "detail": "Picked at random",
+        "value": 49890,
+        "display": "50K",
+        "note": "49,890 in fiscal 2024 (DHS). The last lottery drew about 21 million entries for up to 55,000 slots; it's been paused since Dec. 2025."
+      }
+    ],
+    "takeaway": "About half of all new green cards go to the spouses, kids and parents of US citizens.",
+    "sources": [
+      "DHS Office of Homeland Security Statistics, 2024 Yearbook",
+      "State Department Visa Bulletin"
+    ]
+  },
+  {
+    "date": "2026-11-17",
+    "measure": "Beer shipped in 2025",
+    "most": "Most",
+    "least": "Least",
+    "items": [
+      {
+        "name": "Michelob Ultra",
+        "detail": "Light lager",
+        "value": 14.7,
+        "display": "14.7M barrels",
+        "note": "Beer Marketer's Insights estimates 14.7 million barrels in 2025, up 5%. The first full year it finished as America's No. 1 beer by volume."
+      },
+      {
+        "name": "Modelo Especial",
+        "detail": "Mexican lager",
+        "value": 14.4,
+        "display": "14.4M barrels",
+        "note": "About 14.4 million barrels, down about 5% (Beer Marketer's Insights). Still No. 1 in dollars, since it costs about $7 more per case."
+      },
+      {
+        "name": "Bud Light",
+        "detail": "Light lager",
+        "value": 13.6,
+        "display": "13.6M barrels",
+        "note": "Beer Marketer's Insights: down to 13.6 million barrels in 2025, still falling at a double-digit pace. It had been No. 1 since 2001."
+      },
+      {
+        "name": "Coors Light",
+        "detail": "Light lager",
+        "value": 12.65,
+        "display": "12.65M barrels",
+        "note": "Beer Marketer's Insights estimates 12.65 million barrels in 2025, down 6.6%."
+      },
+      {
+        "name": "Miller Lite",
+        "detail": "Pilsner",
+        "value": 11,
+        "display": "≈11M barrels (est.)",
+        "note": "Our estimate: about 11 million barrels. Beer Marketer's Insights says it fell by mid-to-high single digits in 2025 but doesn't publish the total."
+      }
+    ],
+    "takeaway": "Happy National Lager Day. Michelob Ultra is America's No. 1 beer by volume now - Bud Light held that spot from 2001.",
+    "sources": [
+      "Beer Marketer's Insights (Mar. 2026)",
+      "Circana via CNN"
+    ]
+  },
+  {
     "date": "2026-11-18",
     "measure": "Melting point",
     "most": "Highest",
@@ -1101,50 +1197,51 @@
   },
   {
     "date": "2026-12-10",
-    "measure": "Beer shipped in 2025",
-    "most": "Most",
-    "least": "Least",
+    "measure": "Roman numerals",
+    "most": "Biggest",
+    "least": "Smallest",
     "items": [
       {
-        "name": "Michelob Ultra",
-        "detail": "Light lager",
-        "value": 14.7,
-        "display": "14.7M barrels",
-        "note": "Beer Marketer's Insights estimates 14.7 million barrels in 2025, up 5%. The first full year it finished as America's No. 1 beer by volume."
+        "name": "MMMCMXCIX",
+        "detail": "In Roman numerals",
+        "value": 3999,
+        "display": "3,999",
+        "note": "MMM + CM + XC + IX = 3,000 + 900 + 90 + 9. M is 1,000 and C is 100 - the only one here that needs them."
       },
       {
-        "name": "Modelo Especial",
-        "detail": "Mexican lager",
-        "value": 14.4,
-        "display": "14.4M barrels",
-        "note": "About 14.4 million barrels, down about 5% (Beer Marketer's Insights). Still No. 1 in dollars, since it costs about $7 more per case."
+        "name": "LXXXVIII",
+        "detail": "In Roman numerals",
+        "value": 88,
+        "display": "88",
+        "note": "L + XXX + VIII = 50 + 30 + 8. Eight letters long, and the key count of a standard piano."
       },
       {
-        "name": "Bud Light",
-        "detail": "Light lager",
-        "value": 13.6,
-        "display": "13.6M barrels",
-        "note": "Beer Marketer's Insights: down to 13.6 million barrels in 2025, still falling at a double-digit pace. It had been No. 1 since 2001."
+        "name": "XLIV",
+        "detail": "In Roman numerals",
+        "value": 44,
+        "display": "44",
+        "note": "XL + IV = 40 + 4. An X before the L means 50 minus 10. Four letters to XXXIX's five, but the bigger number."
       },
       {
-        "name": "Coors Light",
-        "detail": "Light lager",
-        "value": 12.65,
-        "display": "12.65M barrels",
-        "note": "Beer Marketer's Insights estimates 12.65 million barrels in 2025, down 6.6%."
+        "name": "XXXIX",
+        "detail": "In Roman numerals",
+        "value": 39,
+        "display": "39",
+        "note": "XXX + IX = 30 + 9. One letter longer than XLIV, but five smaller."
       },
       {
-        "name": "Miller Lite",
-        "detail": "Pilsner",
-        "value": 11,
-        "display": "≈11M barrels (est.)",
-        "note": "Our estimate: about 11 million barrels. Beer Marketer's Insights says it fell by mid-to-high single digits in 2025 but doesn't publish the total."
+        "name": "XIV",
+        "detail": "In Roman numerals",
+        "value": 14,
+        "display": "14",
+        "note": "X + IV = 10 + 4. Louis XIV, the Sun King, ruled France for 72 years."
       }
     ],
-    "takeaway": "Happy National Lager Day. Michelob Ultra is America's No. 1 beer by volume now - Bud Light held that spot from 2001.",
+    "takeaway": "3,999 is the biggest number standard Roman numerals can write. 4,000 would need a fourth M in a row, and the standard form stops at three.",
     "sources": [
-      "Beer Marketer's Insights (Mar. 2026)",
-      "Circana via CNN"
+      "Wikipedia (Roman numerals)",
+      "HyperPhysics (piano keys)",
+      "Encyclopaedia Britannica (Louis XIV)"
     ]
   }
 ]

@@ -1243,5 +1243,53 @@
       "HyperPhysics (piano keys)",
       "Encyclopaedia Britannica (Louis XIV)"
     ]
+  },
+  {
+    "date": "2026-12-11",
+    "measure": "Distance from Earth",
+    "most": "Farthest",
+    "least": "Closest",
+    "items": [
+      {
+        "name": "Voyager 1",
+        "detail": "Launched 1977",
+        "value": 16.1,
+        "display": "16.1 billion mi",
+        "note": "NASA JPL tracking. On Nov. 18, 2026 it became the first human-made object a full light-day from Earth - and it's still talking to us."
+      },
+      {
+        "name": "Voyager 2",
+        "detail": "Launched 1977",
+        "value": 13.5,
+        "display": "13.5 billion mi",
+        "note": "NASA JPL tracking. It launched 16 days before Voyager 1 but took a slower route past all four giant planets."
+      },
+      {
+        "name": "Pluto",
+        "detail": "Dwarf planet",
+        "value": 3.38,
+        "display": "≈3.4 billion mi",
+        "note": "About 36 times Earth's distance from the Sun right now (NASA JPL). It shifts a little as Earth circles the Sun."
+      },
+      {
+        "name": "The Sun",
+        "detail": "Our star",
+        "value": 0.093,
+        "display": "93 million mi",
+        "note": "One astronomical unit, about 93 million miles. Sunlight takes a bit over 8 minutes to reach us."
+      },
+      {
+        "name": "The Moon",
+        "detail": "Our moon",
+        "value": 0.000239,
+        "display": "239,000 mi",
+        "note": "About 238,855 miles on average (NASA). Apollo crews took about three days to get there."
+      }
+    ],
+    "takeaway": "Voyager 1 is so far that a message from NASA takes about a day to reach it - and it's still sending back data.",
+    "sources": [
+      "NASA JPL Horizons (positions for Dec. 11, 2026)",
+      "NASA"
+    ]
   }
 ]

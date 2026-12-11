@@ -1291,5 +1291,53 @@
       "NASA JPL Horizons (positions for Dec. 11, 2026)",
       "NASA"
     ]
+  },
+  {
+    "date": "2026-12-12",
+    "measure": "Market value per employee",
+    "most": "Most",
+    "least": "Least",
+    "items": [
+      {
+        "name": "Nvidia",
+        "detail": "Chips",
+        "value": 90.1,
+        "display": "$90M",
+        "note": "$3.78 trillion at the Dec. 1, 2026 close, split across about 42,000 employees (its latest annual report)."
+      },
+      {
+        "name": "Tesla",
+        "detail": "Electric cars",
+        "value": 12.4,
+        "display": "$12.4M",
+        "note": "About $1.68 trillion at the Dec. 1, 2026 close, across 134,785 employees (end of 2025)."
+      },
+      {
+        "name": "Amazon",
+        "detail": "Shopping, AWS",
+        "value": 1.8,
+        "display": "$1.8M",
+        "note": "$2.84 trillion at the Dec. 1, 2026 close, across about 1.58 million full- and part-time workers (end of 2025)."
+      },
+      {
+        "name": "McDonald's",
+        "detail": "Burgers and fries",
+        "value": 1.3,
+        "display": "$1.3M",
+        "note": "About $192 billion at the Dec. 1, 2026 close, across over 150,000 company employees (end of 2025). Over 2 million more work in franchised restaurants."
+      },
+      {
+        "name": "Walmart",
+        "detail": "Stores",
+        "value": 0.48,
+        "display": "$480K",
+        "note": "About $1.01 trillion at the Dec. 1, 2026 close, across about 2.1 million associates (Jan. 2026) - the world's biggest private employer."
+      }
+    ],
+    "takeaway": "Walmart is worth about $1 trillion, but split across 2.1 million workers it's about $480K each. Nvidia's is nearly 190 times that.",
+    "sources": [
+      "Company annual reports (10-K)",
+      "Closing prices on Dec. 1, 2026 (StockAnalysis)"
+    ]
   }
 ]

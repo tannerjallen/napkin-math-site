@@ -1339,5 +1339,56 @@
       "Company annual reports (10-K)",
       "Closing prices on Dec. 1, 2026 (StockAnalysis)"
     ]
+  },
+  {
+    "date": "2026-12-13",
+    "measure": "Cars sold in 2025",
+    "most": "Most",
+    "least": "Fewest",
+    "items": [
+      {
+        "name": "Toyota",
+        "detail": "Toyota brand only",
+        "value": 9.65,
+        "display": "9.65M",
+        "note": "Toyota sold 9.65 million Toyota-brand vehicles worldwide in 2025, 10.5 million counting Lexus."
+      },
+      {
+        "name": "BYD",
+        "detail": "Chinese automaker",
+        "value": 4.6,
+        "display": "4.6M",
+        "note": "BYD sold about 4.6 million cars in 2025, up about 8%, and passed Tesla as the world's biggest seller of battery-electric cars."
+      },
+      {
+        "name": "Honda",
+        "detail": "Cars, not motorcycles",
+        "value": 3.46,
+        "display": "3.5M",
+        "note": "About 3.5 million cars in 2025, down for a second year, mostly from a slump in China (from Honda's results). It sells far more motorcycles."
+      },
+      {
+        "name": "Mercedes-Benz",
+        "detail": "Cars, not vans",
+        "value": 1.8,
+        "display": "1.8M",
+        "note": "Mercedes-Benz Cars sold 1,800,800 in 2025, down 9%. Its vans are counted separately."
+      },
+      {
+        "name": "Tesla",
+        "detail": "All models",
+        "value": 1.64,
+        "display": "1.64M",
+        "note": "Tesla delivered 1,636,129 cars in 2025, down from 1.79 million in 2024 - its second yearly drop in a row."
+      }
+    ],
+    "takeaway": "Tesla is worth more than any other carmaker, but it sold fewer cars in 2025 than Mercedes-Benz - about a sixth of Toyota.",
+    "sources": [
+      "Toyota (via CarExpert, Nippon.com)",
+      "BYD (via Electrek)",
+      "Honda financial results",
+      "Mercedes-Benz Group",
+      "Tesla Q4 2025 delivery report"
+    ]
   }
 ]

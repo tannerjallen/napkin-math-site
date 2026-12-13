@@ -1390,5 +1390,54 @@
       "Mercedes-Benz Group",
       "Tesla Q4 2025 delivery report"
     ]
+  },
+  {
+    "date": "2026-12-14",
+    "measure": "First landing",
+    "most": "Longest ago",
+    "least": "Most recent",
+    "items": [
+      {
+        "name": "The Moon",
+        "detail": "Earth's moon",
+        "value": 60.86,
+        "display": "Feb 1966",
+        "note": "The Soviet Luna 9 made the first soft landing on Feb. 3, 1966, three years before Apollo 11."
+      },
+      {
+        "name": "Venus",
+        "detail": "Second planet from the Sun",
+        "value": 56,
+        "display": "Dec 1970",
+        "note": "The Soviet Venera 7 landed Dec. 15, 1970, and sent 23 minutes of faint signals from a surface hot enough to melt lead."
+      },
+      {
+        "name": "Mars",
+        "detail": "The red planet",
+        "value": 55.03,
+        "display": "Dec 1971",
+        "note": "The Soviet Mars 3 landed Dec. 2, 1971, but went silent in under 20 seconds. NASA's Viking 1 landed and worked properly in 1976."
+      },
+      {
+        "name": "Titan",
+        "detail": "Saturn's biggest moon",
+        "value": 21.92,
+        "display": "Jan 2005",
+        "note": "ESA's Huygens probe rode to Saturn on NASA's Cassini, then parachuted down Jan. 14, 2005 - still the farthest landing ever."
+      },
+      {
+        "name": "A comet",
+        "detail": "Comet 67P",
+        "value": 12.09,
+        "display": "Nov 2014",
+        "note": "ESA's Philae bounced twice before landing on comet 67P on Nov. 12, 2014."
+      }
+    ],
+    "takeaway": "Venus beat Mars by about a year. And Jupiter? Nothing to land on - Galileo's probe sank into its clouds in 1995.",
+    "sources": [
+      "NASA",
+      "NASA JPL",
+      "European Space Agency"
+    ]
   }
 ]

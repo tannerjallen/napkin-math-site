@@ -108,6 +108,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .big{font:var(--hw) calc(clamp(72px,22vw,104px)*var(--hs))/.8 var(--hand);color:var(--red);transform:rotate(-4deg);padding:6px 10px;border:3px solid var(--red);border-radius:50% 46% 52% 44%/46% 52% 44% 50%}
 .grid{font-size:26px;letter-spacing:3px;line-height:1}
 .verdict{font:var(--hw) calc(28px*var(--hs))/1.05 var(--hand);margin:14px 0 4px}
+.pct{margin:0 0 4px;color:var(--mute)}.pct b{color:var(--ink);font-weight:600}
+.teaser{font:var(--hw) calc(23px*var(--hs))/1.15 var(--hand);margin:0 0 12px}.teaser small{color:var(--mute)}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .acts #copy{flex:1 1 100%}
 .tmrw{margin:18px 0 0;padding:14px 8px 0;border-top:2px dashed var(--mute);text-align:center}
@@ -188,6 +190,7 @@ textarea{width:100%;font:15px/1.4 Inter,sans-serif;border:2px solid var(--ink);b
     <div class="result" id="result" hidden>
       <div class="scoreline"><div class="big" id="score"></div><div class="grid" id="grid"></div></div>
       <p class="verdict" id="verdict"></p>
+      <p class="pct" id="pct" hidden></p>
       <p class="take" id="take"></p>
       <div class="acts">
         <button class="btn" id="copy">Copy result</button>
@@ -196,7 +199,7 @@ textarea{width:100%;font:15px/1.4 Inter,sans-serif;border:2px solid var(--ink);b
       <textarea id="shareTxt" rows="4" readonly hidden aria-label="Share text"></textarea>
       <dialog id="gate" aria-labelledby="gateH"><p class="gate-h" id="gateH">Unlock old napkins</p><p id="gateTxt"></p><button class="btn wide" id="gateOk">Got it</button></dialog>
       <dialog id="vs" aria-labelledby="vsH"><p class="gate-h" id="vsH">You vs. the crowd</p><div id="vsBody"></div><button class="btn wide" id="vsOk">Close</button></dialog>
-      <div class="tmrw"><p class="streak" id="streak" hidden></p><div class="cd" id="cd"></div></div>
+      <div class="tmrw"><p class="streak" id="streak" hidden></p><p class="teaser" id="teaser" hidden></p><div class="cd" id="cd"></div></div>
       <details>
         <summary>Show me the (napkin) math!</summary>
         <div id="ruler" style="margin-top:10px"></div>
@@ -220,6 +223,10 @@ const LINK=TEST?LIVE:/claude|anthropic/.test(location.hostname)?ARTIFACT:locatio
 // works at /napkin-math, /napkin-math/ or /napkin-math/index.html
 const BASE=/\/$|\.html?$/.test(location.pathname)?'':(location.pathname.split('/').pop()+'/');
 const LAUNCH='2026-11-26';
+// a day's authored difficulty (optional): shown on the start screen and in the tomorrow teaser
+const LEVELS=['easy','medium','hard'];
+const levelWord=p=>p&&p.level?p.level[0].toUpperCase()+p.level.slice(1):'';
+const TIP='Order all five, then lock it in. Drag, or tap two to swap.';
 // Supabase (public URL + anon/publishable key - safe in the page; the database only lets this key add plays and read crowd stats).
 // Leave blank to run without a backend: plays aren't saved and the crowd card says the numbers aren't available.
 const SB_URL='https://pkyebdxkphepndheonlr.supabase.co',SB_KEY='sb_publishable_PZATTl5kAtGX2S25Q6jNWQ_OfeCbDhs';
@@ -270,7 +277,7 @@ function adapt(j){
   // No rules about where items may start - any rule would leak hints about the answer.
   const order=tr.slice();
   for(let i=order.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
-  return {draft:!!j._draft,next:j.next||null,date:j.date,m:j.measure,lo:j.least,hi:j.most,scale,items,order,take:j.takeaway,src:(j.sources||[]).join('; ')};
+  return {draft:!!j._draft,next:j.next||null,date:j.date,m:j.measure,level:LEVELS.includes(j.level)?j.level:null,lo:j.least,hi:j.most,scale,items,order,take:j.takeaway,src:(j.sources||[]).join('; ')};
 }
 const fmtDate=s=>new Date(s+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'});
 const $=id=>document.getElementById(id),T=60000,N=5;
@@ -346,7 +353,7 @@ function testPanel(){
   $('tforget').onclick=()=>{try{localStorage.removeItem('nm_done');localStorage.removeItem('nm_unlock')}catch(e){}unlockMem=false;streakUI();$('tforget').textContent='Forgotten - you can replay'};
   $('testbar').hidden=false;pick();
 }
-function days(){streakUI();const p=P[d];$('days').textContent=p?`${isDaily(p)?'Today, '+tag(p):tag(p)} · ${p.m}`:'';$('goHow').textContent=p?howTo(p):'';$('goTxt').textContent=!p?'Play':!isDaily(p)?'Play this old napkin':doneOrder(p)?'See how you did today':'Play today’s napkin'}
+function days(){streakUI();const p=P[d];$('days').textContent=p?`${isDaily(p)?'Today, '+tag(p):tag(p)} · ${p.m}${p.level?' · '+levelWord(p):''}`:'';$('goHow').textContent=p?howTo(p):'';$('goTxt').textContent=!p?'Play':!isDaily(p)?'Play this old napkin':doneOrder(p)?'See how you did today':'Play today’s napkin'}
 // "Order from longest ago to most recent"; generic ends (Most/Highest...) also name the measure
 function howTo(p){const hi=p.hi.toLowerCase(),lo=p.lo.toLowerCase(),gen=/^(most|fewest|least|highest|lowest)$/;return gen.test(hi)||gen.test(lo)?`Order the items by ${p.m.toLowerCase()}, ${hi} to ${lo}`:`Order the items from ${hi} to ${lo}`}
 function build(){
@@ -370,7 +377,7 @@ function start(){
   const p=P[d];order=[...p.order];sel=null;locked=false;$('list').classList.remove('done');
   setupRound(p);played.add(d);ev('start',isDaily(p)?'daily':'old');
   $('ladder').classList.remove('shown');$('result').hidden=true;$('lockrow').hidden=false;$('timer').hidden=false;$('secs').hidden=false;
-  $('tip').textContent='Order all five, then lock it in. Drag, or tap two to swap.';
+  $('tip').textContent=TIP;
   show('game');build();window.scrollTo(0,0);t0=performance.now();tick();
 }
 function tick(){
@@ -383,7 +390,7 @@ function tick(){
 function tap(id){
   if(locked)return;
   if(sel===null){sel=id;cardEl(id).classList.add('sel');$('tip').textContent='Now tap the one to swap with.';return}
-  const a=sel;sel=null;cardEl(a).classList.remove('sel');$('tip').textContent='Order all five, then lock it in. Drag, or tap two to swap.';
+  const a=sel;sel=null;cardEl(a).classList.remove('sel');$('tip').textContent=TIP;
   if(a===id)return;
   
   const i=order.indexOf(a),j=order.indexOf(id);[order[i],order[j]]=[order[j],order[i]];
@@ -421,6 +428,20 @@ async function lock(timeout){
   await wait(750);
   results(p,tr);
 }
+// tomorrow teaser: tomorrow's measure (and level), so there's a reason to come back. Measures give nothing away,
+// and tomorrow's day is already in the deployed puzzles.json (deploys run through tomorrow).
+function teaserUI(){
+  const t=new Date(today()+'T12:00:00');t.setDate(t.getDate()+1);
+  const q=P.find(x=>x.date===t.toLocaleDateString('en-CA')),el=$('teaser');
+  el.hidden=!q;if(q)el.innerHTML=`Tomorrow: <b>${esc(q.m)}</b>${q.level?` <small>(${q.level})</small>`:''}`;
+}
+// "You beat X% of players": share of first plays that day with a lower score. Percentages only, never counts.
+function pctLine(){
+  const c=crowd;if(!c||c==='loading'||!c.plays||!c.scores)return '';
+  const below=c.scores.slice(0,pts).reduce((a,b)=>a+b,0),x=Math.round(100*below/c.plays);
+  return x>=10?`You beat <b>${x}%</b> of players ${isDaily(P[d])?'today':'on this napkin'}.`:'';
+}
+function pctUI(){const el=$('pct'),t=pctLine();el.hidden=!t;el.innerHTML=t}
 // countdown to the next daily puzzle (player's local midnight)
 let cdTimer=0;
 function countdown(){
@@ -457,7 +478,7 @@ function results(p,tr){
   $('notes').innerHTML=tr.map(id=>{const it=p.items[id];return `<dt>${esc(it.l)} - ${esc(it.t)}</dt><dd>${esc(it.n)}</dd>`}).join('');
   $('take').textContent=p.take;$('src').textContent='Sources: '+p.src;
   $('shareTxt').hidden=true;$('copy').textContent=NATIVE?'Share result':'Copy result';
-  gateUI();streakUI();
+  gateUI();streakUI();teaserUI();pctUI();
   $('result').hidden=false;countdown();
   if(!RM)$('result').animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:400,easing:'ease-out'});
   setTimeout(()=>$('result').scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'}),50);
@@ -474,7 +495,7 @@ $('list').addEventListener('pointermove',e=>{
   if(!drag||e.pointerId!==drag.pid)return;
   const dy=e.clientY-drag.y0;
   if(!drag.on){if(Math.abs(dy)<7)return;drag.on=true;try{drag.el.setPointerCapture(drag.pid)}catch(_){}
-    if(sel!==null){cardEl(sel).classList.remove('sel');sel=null;$('tip').textContent='Order all five, then lock it in. Drag, or tap two to swap.'}
+    if(sel!==null){cardEl(sel).classList.remove('sel');sel=null;$('tip').textContent=TIP}
     drag.el.classList.add('drag');}
   e.preventDefault();
   const lis=[...$('list').children],i=order.indexOf(drag.id);
@@ -539,8 +560,9 @@ function watchCrowd(p,pr){
   pr.then(st=>{
     if(pr!==crowdP)return;
     const ap=st&&st.avg_pos||{};
-    crowd=st&&st.plays>=MIN_CROWD?{plays:+st.plays,perfect:+st.perfect,avg:st.avg_score==null?null:+st.avg_score,pos:p.items.map((_,id)=>ap[id]==null?null:+ap[id])}:st?{plays:0}:null;
-    if($('vs').open)fillVs();
+    crowd=st&&st.plays>=MIN_CROWD?{plays:+st.plays,perfect:+st.perfect,avg:st.avg_score==null?null:+st.avg_score,pos:p.items.map((_,id)=>ap[id]==null?null:+ap[id]),
+      scores:Array.isArray(st.scores)&&st.scores.length===11?st.scores.map(Number):null}:st?{plays:0}:null;
+    if($('vs').open)fillVs();if(!$('result').hidden)pctUI();
   });
 }
 // "Vs. the crowd": the player's spots next to everyone's average spots, in the real order
@@ -554,7 +576,7 @@ function fillVs(){
   const mis=ok.length?ok.map(id=>({id,gap:Math.abs(c.pos[id]-(tr.indexOf(id)+1))})).sort((a,b)=>b.gap-a.gap)[0].id:null;
   $('vsBody').innerHTML=you
     // percentages only - never say how many people played
-    +`<p><b>${Math.round(100*c.perfect/c.plays)}%</b> of players got the exact order.${c.avg!=null?` Average score: <b>${c.avg.toFixed(1)}/10</b>.`:''}</p>`
+    +(pctLine()?`<p>${pctLine()}</p>`:'')+`<p><b>${Math.round(100*c.perfect/c.plays)}%</b> of players got the exact order.${c.avg!=null?` Average score: <b>${c.avg.toFixed(1)}/10</b>.`:''}</p>`
     +`<table class="vs-t"><tr><th></th><th>You</th><th>Everyone</th></tr>`
     +tr.map((id,k)=>`<tr${id===mis?' class="mis"':''}><td>${k+1}. ${esc(p.items[id].l)}</td><td>#${mineLast.indexOf(id)+1}</td><td>${c.pos[id]==null?'-':'#'+c.pos[id].toFixed(1)}</td></tr>`).join('')
     +`</table><p class="small muted">“Everyone” is the average spot players gave it, from each player’s first try.${mis!=null?` Most misplaced: ${esc(p.items[mis].l)}.`:''}</p>`;

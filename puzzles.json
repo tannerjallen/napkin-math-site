@@ -1440,5 +1440,56 @@
       "NASA JPL",
       "European Space Agency"
     ]
+  },
+  {
+    "date": "2026-12-15",
+    "measure": "Order sung in “Rudolph”",
+    "most": "Sung first",
+    "least": "Sung last",
+    "level": "medium",
+    "scale": "linear",
+    "items": [
+      {
+        "name": "Vixen",
+        "detail": "A female fox",
+        "value": 6,
+        "display": "4th name",
+        "note": "\"Dasher and Dancer and Prancer and Vixen\" - Vixen closes out the first line."
+      },
+      {
+        "name": "Comet",
+        "detail": "Shares a name with Halley's",
+        "value": 5,
+        "display": "5th name",
+        "note": "\"Comet and Cupid and Donner and Blitzen\" - Comet kicks off the second line."
+      },
+      {
+        "name": "Cupid",
+        "detail": "Shares a name with a god",
+        "value": 4,
+        "display": "6th name",
+        "note": "Sixth, right after Comet. The two are named together in the 1823 poem \"A Visit from St. Nicholas,\" which named all eight."
+      },
+      {
+        "name": "Blitzen",
+        "detail": "From the German for lightning",
+        "value": 2,
+        "display": "8th name",
+        "note": "Last of the original eight. In the 1823 poem the last two were \"Dunder and Blixem,\" close to the Dutch for thunder and lightning."
+      },
+      {
+        "name": "Rudolph",
+        "detail": "The red-nosed one",
+        "value": 1,
+        "display": "9th name",
+        "note": "The song rolls through all eight before asking \"But do you recall the most famous reindeer of all?\" He's named only after that."
+      }
+    ],
+    "takeaway": "Rudolph started as a 1939 Montgomery Ward giveaway booklet, 116 years after the poem that named the other eight.",
+    "sources": [
+      "Library of Congress",
+      "Songfacts (Gene Autry lyrics)",
+      "Troy Sentinel, Dec. 23, 1823"
+    ]
   }
 ]

@@ -1491,5 +1491,53 @@
       "Songfacts (Gene Autry lyrics)",
       "Troy Sentinel, Dec. 23, 1823"
     ]
+  },
+  {
+    "date": "2026-12-16",
+    "measure": "12 Days of Christmas prices",
+    "most": "Priciest",
+    "least": "Cheapest",
+    "level": "hard",
+    "items": [
+      {
+        "name": "Seven swans-a-swimming",
+        "detail": "The full set",
+        "value": 13387.5,
+        "display": "$13,387.50",
+        "note": "PNC's 2026 index, up 2%. Swans are one of the priciest and most volatile gifts - PNC even tracks a 'core' index without them."
+      },
+      {
+        "name": "Twelve drummers drumming",
+        "detail": "One performance",
+        "value": 4450,
+        "display": "$4,450",
+        "note": "PNC's 2026 index - up 8.4%, the biggest jump of any gift this year."
+      },
+      {
+        "name": "Eleven pipers piping",
+        "detail": "One performance",
+        "value": 4076.1,
+        "display": "$4,076.10",
+        "note": "PNC's 2026 index, up 7.3%. PNC bases it on what it costs to hire the musicians, and the band got a raise this year."
+      },
+      {
+        "name": "Eight maids-a-milking",
+        "detail": "One hour of work",
+        "value": 156.16,
+        "display": "$156.16",
+        "note": "PNC's 2026 index. Maids are paid by the hour, so this is the cheapest group of people in the song."
+      },
+      {
+        "name": "A partridge",
+        "detail": "Just the bird, no tree",
+        "value": 20.18,
+        "display": "$20.18",
+        "note": "PNC's 2026 index, unchanged from last year. The pear tree is priced separately, at $410."
+      }
+    ],
+    "takeaway": "Twelve drummers cost about the same as eleven pipers. Seven swans cost three times as much as either.",
+    "sources": [
+      "PNC Christmas Price Index 2026 (Dec. 1, 2026)"
+    ]
   }
 ]

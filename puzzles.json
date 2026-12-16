@@ -1539,5 +1539,53 @@
     "sources": [
       "PNC Christmas Price Index 2026 (Dec. 1, 2026)"
     ]
+  },
+  {
+    "date": "2026-12-17",
+    "measure": "US executions since 1976",
+    "most": "Most",
+    "least": "Fewest",
+    "level": "hard",
+    "items": [
+      {
+        "name": "Lethal injection",
+        "detail": "Lethal drugs",
+        "value": 1503,
+        "display": "1,503",
+        "note": "The Death Penalty Information Center counts 1,503 - nearly 9 in 10 US executions since 1976. Texas first used it in 1982."
+      },
+      {
+        "name": "Electric chair",
+        "detail": "Electrocution",
+        "value": 163,
+        "display": "163",
+        "note": "163 since 1976 (DPIC). None so far in 2026; a few states still offer it as an option."
+      },
+      {
+        "name": "Gas chamber",
+        "detail": "Cyanide gas",
+        "value": 11,
+        "display": "11",
+        "note": "11 since 1976, using cyanide gas. DPIC counts 19 gas executions in all; the other 8 used nitrogen."
+      },
+      {
+        "name": "Nitrogen gas",
+        "detail": "Breathing pure nitrogen",
+        "value": 8,
+        "display": "8",
+        "note": "8 since Alabama first used it in January 2024 - seven in Alabama, one in Louisiana (DPIC). None in 2026."
+      },
+      {
+        "name": "Firing squad",
+        "detail": "Volunteer marksmen",
+        "value": 7,
+        "display": "7",
+        "note": "Utah 3, South Carolina 3, and the Army's Dec. 5, 2026 execution of Fort Hood gunman Nidal Hasan (DPIC)."
+      }
+    ],
+    "takeaway": "Nearly 9 in 10 US executions since 1976 were by lethal injection. Nitrogen gas, first used in 2024, already outnumbers the firing squad.",
+    "sources": [
+      "Death Penalty Information Center (methods of execution; 2026 execution list, as of Dec. 5, 2026)"
+    ]
   }
 ]

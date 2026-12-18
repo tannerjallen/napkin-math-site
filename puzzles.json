@@ -1639,5 +1639,56 @@
       "UC Davis CEH / PetMD (horse)",
       "Petco / Chewy (hamster)"
     ]
+  },
+  {
+    "date": "2026-12-19",
+    "measure": "Weight",
+    "most": "Heaviest",
+    "least": "Lightest",
+    "level": "medium",
+    "items": [
+      {
+        "name": "A bowling ball",
+        "detail": "The heaviest one allowed",
+        "value": 16,
+        "display": "16 lb",
+        "note": "The rulebook caps a ball at 16 pounds and sets no minimum. Shops sell them from about 6."
+      },
+      {
+        "name": "100 eggs",
+        "detail": "Large, in the shell",
+        "value": 12.5,
+        "display": "≈12.5 lb",
+        "note": "A dozen USDA large eggs must weigh at least 24 oz, so 2 oz an egg. 100 eggs is 200 oz, or 12.5 pounds."
+      },
+      {
+        "name": "A house cat",
+        "detail": "Typical adult",
+        "value": 10,
+        "display": "≈10 lb",
+        "note": "Most pet cats weigh 8 to 12 pounds. Big Maine Coon males can top 20."
+      },
+      {
+        "name": "A newborn baby",
+        "detail": "Full-term, typical",
+        "value": 7,
+        "display": "≈7 lb",
+        "note": "A baby born on time weighs about 7 pounds (3.2 kg) on average. Small and very large babies are more likely to need extra care."
+      },
+      {
+        "name": "A 2-liter of soda",
+        "detail": "Regular, full, unopened",
+        "value": 4.7,
+        "display": "≈4.7 lb",
+        "note": "Two liters of water weigh 2 kg, or 4.4 pounds. Sugar makes regular soda 3 to 4% denser, and the bottle adds about 1.5 ounces."
+      }
+    ],
+    "takeaway": "Crack 100 eggs and you'd have more than a house cat's worth of omelet.",
+    "sources": [
+      "USBC equipment specifications",
+      "USDA egg grading standards",
+      "PetMD",
+      "Cedars-Sinai"
+    ]
   }
 ]

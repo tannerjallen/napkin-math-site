@@ -1690,5 +1690,54 @@
       "PetMD",
       "Cedars-Sinai"
     ]
+  },
+  {
+    "date": "2026-12-20",
+    "measure": "US babies born that year",
+    "most": "Most births",
+    "least": "Fewest births",
+    "level": "hard",
+    "items": [
+      {
+        "name": "1957",
+        "detail": "Sputnik launches",
+        "value": 4.308,
+        "display": "4.31 million",
+        "note": "The peak of the baby boom. With about 171 million Americans, that was 25.3 births per 1,000 people."
+      },
+      {
+        "name": "1990",
+        "detail": "Hubble launches",
+        "value": 4.158,
+        "display": "4.16 million",
+        "note": "The boomers' own kids: births climbed to their most since 1962. A third fewer per person than 1957, but far more people."
+      },
+      {
+        "name": "2025",
+        "detail": "Latest full count",
+        "value": 3.612,
+        "display": "3.61 million",
+        "note": "Births have slid since an all-time high of 4.32 million in 2007. The fertility rate is at a record low, but a bigger population keeps the total up."
+      },
+      {
+        "name": "1975",
+        "detail": "Vietnam War ends",
+        "value": 3.144,
+        "display": "3.14 million",
+        "note": "The \"baby bust.\" The Pill, later marriages and a shaky economy pulled births down more than a quarter from 1957."
+      },
+      {
+        "name": "1935",
+        "detail": "Dust Bowl era",
+        "value": 2.377,
+        "display": "2.38 million",
+        "note": "Deep in the Depression. Families waited, and births were among the lowest of the century - 18.7 per 1,000 people."
+      }
+    ],
+    "takeaway": "The US has twice as many people as in 1957, yet fewer babies are born each year.",
+    "sources": [
+      "CDC National Center for Health Statistics",
+      "US Census Bureau"
+    ]
   }
 ]

@@ -1739,5 +1739,53 @@
       "CDC National Center for Health Statistics",
       "US Census Bureau"
     ]
+  },
+  {
+    "date": "2026-12-21",
+    "measure": "Daylight on Dec. 21",
+    "most": "Most daylight",
+    "least": "Least daylight",
+    "level": "medium",
+    "items": [
+      {
+        "name": "Miami",
+        "detail": "Florida",
+        "value": 632,
+        "display": "10 hr 32 min",
+        "note": "Sunrise 7:03 a.m., sunset 5:34 p.m. on the solstice (timeanddate.com). The most of the five, and still about an hour and a half short of 12."
+      },
+      {
+        "name": "New York",
+        "detail": "New York",
+        "value": 555,
+        "display": "9 hr 15 min",
+        "note": "Sunrise 7:16 a.m., sunset 4:31 p.m. on Dec. 21, 2026 (timeanddate.com)."
+      },
+      {
+        "name": "Seattle",
+        "detail": "Washington",
+        "value": 505,
+        "display": "8 hr 25 min",
+        "note": "Sunrise 7:54 a.m., sunset 4:20 p.m. (timeanddate.com). Seattle sits at about 47.6°N."
+      },
+      {
+        "name": "London",
+        "detail": "England",
+        "value": 470,
+        "display": "7 hr 50 min",
+        "note": "Sunrise 8:03 a.m., sunset 3:53 p.m. (timeanddate.com). At 51.5°N, London is north of every spot in the lower 48 states."
+      },
+      {
+        "name": "Anchorage",
+        "detail": "Alaska",
+        "value": 328,
+        "display": "5 hr 28 min",
+        "note": "Sunrise 10:13 a.m., sunset 3:41 p.m. (timeanddate.com). Under five and a half hours of sun."
+      }
+    ],
+    "takeaway": "Happy winter solstice! London gets less daylight today than Seattle - it's farther north than anywhere in the lower 48.",
+    "sources": [
+      "timeanddate.com sunrise and sunset tables, Dec. 2026"
+    ]
   }
 ]

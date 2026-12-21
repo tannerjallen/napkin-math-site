@@ -1787,5 +1787,57 @@
     "sources": [
       "timeanddate.com sunrise and sunset tables, Dec. 2026"
     ]
+  },
+  {
+    "date": "2026-12-22",
+    "measure": "How old",
+    "most": "Oldest",
+    "least": "Newest",
+    "level": "easy",
+    "items": [
+      {
+        "name": "\"Jingle Bells\"",
+        "detail": "The song",
+        "value": 169,
+        "display": "1857",
+        "note": "James Lord Pierpont published it in 1857 as \"The One Horse Open Sleigh\" - and it never mentions Christmas once."
+      },
+      {
+        "name": "It's a Wonderful Life",
+        "detail": "The movie",
+        "value": 80,
+        "display": "1946",
+        "note": "Frank Capra's film came out in December 1946 and lost money. After its copyright lapsed in the 1970s, endless TV airings made it a classic."
+      },
+      {
+        "name": "A Charlie Brown Christmas",
+        "detail": "The TV special",
+        "value": 61,
+        "display": "1965",
+        "note": "It first aired on CBS on December 9, 1965. CBS executives expected a dud; it won an Emmy and a Peabody instead."
+      },
+      {
+        "name": "Home Alone",
+        "detail": "The movie",
+        "value": 36,
+        "display": "1990",
+        "note": "Released November 1990, it was the top-grossing live-action comedy for over 20 years."
+      },
+      {
+        "name": "Elf",
+        "detail": "The movie",
+        "value": 23,
+        "display": "2003",
+        "note": "Will Ferrell's Buddy hit theaters in November 2003, the baby of this list."
+      }
+    ],
+    "takeaway": "\"Jingle Bells\" is from 1857 and never mentions Christmas - and It's a Wonderful Life lost money before TV reruns saved it.",
+    "sources": [
+      "Library of Congress",
+      "Box Office Mojo",
+      "Television Academy",
+      "Smithsonian",
+      "AFI Catalog"
+    ]
   }
 ]

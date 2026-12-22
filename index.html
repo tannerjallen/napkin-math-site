@@ -43,6 +43,7 @@ LAYOUT: one napkin, centred up to 560px, slightly askew; everything happens on i
 @media(max-height:620px){:root{--ch:50px}body.playing header{display:none}.playing .measure b{font-size:calc(34px*var(--hs))}.playing .tip{margin-bottom:4px}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.009' numOctaves='4' seed='7'/%3E%3CfeDiffuseLighting lighting-color='white' surfaceScale='1.6'%3E%3CfeDistantLight azimuth='225' elevation='70'/%3E%3C/feDiffuseLighting%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='.35' intercept='.68'/%3E%3CfeFuncG type='linear' slope='.35' intercept='.68'/%3E%3CfeFuncB type='linear' slope='.35' intercept='.68'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23f)'/%3E%3C/svg%3E") center/900px;opacity:.55;mix-blend-mode:multiply}
 .wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:22px max(4vw,14px) 48px}
 .napkin{position:relative}
@@ -146,6 +147,7 @@ textarea{width:100%;font:15px/1.4 Inter,sans-serif;border:2px solid var(--ink);b
 </style>
 </head>
 <body>
+<canvas id="snow" aria-hidden="true" hidden></canvas>
 <div class="wrap"><div class="napkin">
   <header>
     <div class="logo">Napkin Math<svg viewBox="0 0 150 12" aria-hidden="true"><path d="M3 8 C 40 2, 80 11, 147 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div>
@@ -575,6 +577,33 @@ const outside=(e,el)=>{if(e.target!==el)return false;const b=el.getBoundingClien
   return e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom};
 $('vs').addEventListener('click',e=>{if(outside(e,$('vs')))$('vs').close()});
 $('gate').addEventListener('click',e=>{if(outside(e,$('gate'))){$('gate').close();nudgeShare()}});
+// holiday snow: pale flakes drifting behind the napkin's content (cards, text and buttons sit on top), through Christmas Day.
+// Skipped for reduced motion; pauses when the tab is hidden. Delete this block (and #snow) after the season.
+const SNOW_UNTIL='2026-12-25';
+(()=>{
+  if(RM||today()>SNOW_UNTIL)return;
+  const c=$('snow'),x=c.getContext('2d');if(!x)return;c.hidden=false;
+  let W=0,H=0,flakes=[];const dpr=Math.min(2,window.devicePixelRatio||1);
+  const size=()=>{W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)};
+  const make=top=>({x:Math.random()*W,y:top?-10:Math.random()*H,r:1.2+Math.random()*2.6,v:.35+Math.random()*.8,d:Math.random()*6.28,s:.4+Math.random()*.8});
+  size();flakes=Array.from({length:Math.round(Math.min(70,W*H/9000))},()=>make(false));
+  addEventListener('resize',size);
+  let last=0;
+  const step=t=>{
+    const dt=Math.min(50,t-(last||t))/16.7;last=t;
+    x.clearRect(0,0,W,H);
+    for(const f of flakes){
+      f.y+=f.v*dt;f.d+=.012*dt;f.x+=Math.sin(f.d)*f.s*.5*dt;
+      if(f.y>H+6){Object.assign(f,make(true))}
+      if(f.x<-6)f.x=W+6;else if(f.x>W+6)f.x=-6;
+      x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);
+      x.fillStyle='rgba(120,160,200,.45)';x.fill();
+    }
+    if(!document.hidden)requestAnimationFrame(step);
+  };
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){last=0;requestAnimationFrame(step)}});
+  requestAnimationFrame(step);
+})();
 $('go').disabled=true;
 const getP=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
 (BASE?getP(BASE+'puzzles.json').catch(()=>getP('puzzles.json')):getP('puzzles.json'))

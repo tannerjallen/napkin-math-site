@@ -1839,5 +1839,56 @@
       "Smithsonian",
       "AFI Catalog"
     ]
+  },
+  {
+    "date": "2026-12-23",
+    "measure": "Pregnancy length",
+    "most": "Longest",
+    "least": "Shortest",
+    "level": "medium",
+    "items": [
+      {
+        "name": "An elephant",
+        "detail": "African elephant",
+        "value": 650,
+        "display": "≈22 months",
+        "note": "African elephants carry a calf for about 22 months on average - longer than any other land mammal."
+      },
+      {
+        "name": "A giraffe",
+        "detail": "The tallest animal",
+        "value": 440,
+        "display": "≈14-15 months",
+        "note": "Giraffes carry a calf 14 to 15 months, and the newborn drops 5 to 6 feet to the ground at birth."
+      },
+      {
+        "name": "A human",
+        "detail": "From conception",
+        "value": 266,
+        "display": "≈8.7 months",
+        "note": "About 38 weeks from conception (the 40 weeks doctors quote count from the last period). Counted like the animals here."
+      },
+      {
+        "name": "A reindeer",
+        "detail": "Santa's crew",
+        "value": 221,
+        "display": "≈7.3 months",
+        "note": "Reindeer mate in the fall rut and calve in May or June, about 221 days later - shorter than a human pregnancy."
+      },
+      {
+        "name": "A pig",
+        "detail": "Farm pig",
+        "value": 114,
+        "display": "≈3.8 months",
+        "note": "About 114 days - farmers remember it as 3 months, 3 weeks and 3 days."
+      }
+    ],
+    "takeaway": "A big male reindeer can outweigh you, but its pregnancy is shorter than a human's: deer mate in fall and calve in spring.",
+    "sources": [
+      "San Diego Zoo Wildlife Alliance",
+      "March of Dimes / ACOG",
+      "National Park Service (Denali caribou)",
+      "National Pork Board"
+    ]
   }
 ]

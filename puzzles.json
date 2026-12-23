@@ -1890,5 +1890,53 @@
       "National Park Service (Denali caribou)",
       "National Pork Board"
     ]
+  },
+  {
+    "date": "2026-12-24",
+    "measure": "Where Christmas starts first",
+    "most": "First to hit midnight",
+    "least": "Last to hit midnight",
+    "level": "medium",
+    "items": [
+      {
+        "name": "Auckland",
+        "detail": "New Zealand",
+        "value": 23,
+        "display": "6 am Dec 24 NY time",
+        "note": "New Zealand is on summer time in December (UTC+13), so its midnight comes 18 hours before New York's."
+      },
+      {
+        "name": "Sydney",
+        "detail": "Australia",
+        "value": 21,
+        "display": "8 am Dec 24 NY time",
+        "note": "Sydney is on daylight saving in December (UTC+11) - that puts it 2 hours ahead of Tokyo."
+      },
+      {
+        "name": "Tokyo",
+        "detail": "Japan",
+        "value": 19,
+        "display": "10 am Dec 24 NY time",
+        "note": "Japan is UTC+9 all year, with no daylight saving time."
+      },
+      {
+        "name": "Paris",
+        "detail": "France",
+        "value": 11,
+        "display": "6 pm Dec 24 NY time",
+        "note": "Paris is UTC+1 in winter, 6 hours ahead of New York."
+      },
+      {
+        "name": "New York",
+        "detail": "USA",
+        "value": 5,
+        "display": "Midnight Dec 25 NY time",
+        "note": "UTC-5 in winter, so New York is the last of the five to reach Christmas - 18 hours after Auckland."
+      }
+    ],
+    "takeaway": "Christmas reaches Sydney before Tokyo: it's summer down under, so Australia's daylight saving moves it an extra hour ahead.",
+    "sources": [
+      "timeanddate.com time zone pages (Auckland, Sydney, Tokyo, Paris, New York)"
+    ]
   }
 ]

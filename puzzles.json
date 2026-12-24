@@ -1938,5 +1938,55 @@
     "sources": [
       "timeanddate.com time zone pages (Auckland, Sydney, Tokyo, Paris, New York)"
     ]
+  },
+  {
+    "date": "2026-12-25",
+    "measure": "How old",
+    "most": "Oldest",
+    "least": "Newest",
+    "level": "hard",
+    "items": [
+      {
+        "name": "Miracle on 34th Street",
+        "detail": "The original",
+        "value": 79,
+        "display": "1947",
+        "note": "The original opened in June 1947 - a summer release for a Christmas movie - and won Edmund Gwenn an Oscar for playing Kris Kringle."
+      },
+      {
+        "name": "White Christmas",
+        "detail": "Bing Crosby movie",
+        "value": 72,
+        "display": "1954",
+        "note": "Released in 1954, it was the first movie shot in VistaVision. The song itself is older - Crosby sang it in Holiday Inn in 1942."
+      },
+      {
+        "name": "A Christmas Story",
+        "detail": "\"You'll shoot your eye out\"",
+        "value": 43,
+        "display": "1983",
+        "note": "Released in November 1983. It's set in the early 1940s, which is why it feels decades older than it is."
+      },
+      {
+        "name": "The Nightmare Before Christmas",
+        "detail": "Stop-motion musical",
+        "value": 33,
+        "display": "1993",
+        "note": "Opened in October 1993. Henry Selick directed it from a Tim Burton story, one stop-motion frame at a time."
+      },
+      {
+        "name": "The Polar Express",
+        "detail": "Tom Hanks, animated",
+        "value": 22,
+        "display": "2004",
+        "note": "Released in November 2004 and made with motion capture - Tom Hanks plays several roles, Santa included."
+      }
+    ],
+    "takeaway": "A Christmas Story looks like a 1940s movie because it's set then - but it came out in 1983, closer to Elf than to White Christmas.",
+    "sources": [
+      "AFI Catalog",
+      "Box Office Mojo",
+      "Academy Awards database"
+    ]
   }
 ]

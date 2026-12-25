@@ -1988,5 +1988,57 @@
       "Box Office Mojo",
       "Academy Awards database"
     ]
+  },
+  {
+    "date": "2026-12-26",
+    "measure": "Length",
+    "most": "Longest",
+    "least": "Shortest",
+    "level": "hard",
+    "items": [
+      {
+        "name": "An Olympic pool",
+        "detail": "End to end",
+        "value": 164,
+        "display": "164 ft",
+        "note": "World Aquatics rules: 50 meters, about 164 feet."
+      },
+      {
+        "name": "An NBA court",
+        "detail": "Baseline to baseline",
+        "value": 94,
+        "display": "94 ft",
+        "note": "NBA rules set the court at 94 by 50 feet."
+      },
+      {
+        "name": "A tennis court",
+        "detail": "Baseline to baseline",
+        "value": 78,
+        "display": "78 ft",
+        "note": "ITF rules: 78 feet long, for singles and doubles alike."
+      },
+      {
+        "name": "A bowling lane",
+        "detail": "Foul line to front pin",
+        "value": 60,
+        "display": "60 ft",
+        "note": "USBC lane specs put the head pin 60 feet from the foul line."
+      },
+      {
+        "name": "A city bus",
+        "detail": "Full-size transit bus",
+        "value": 40,
+        "display": "40 ft",
+        "note": "A full-size US transit bus is nominally 40 feet - the size Gillig and New Flyer build most."
+      }
+    ],
+    "takeaway": "A bowling lane is a city bus and a half long - and a tennis court is only 16 feet shorter than an NBA court.",
+    "sources": [
+      "World Aquatics",
+      "NBA rulebook",
+      "ITF Rules of Tennis",
+      "USBC",
+      "Gillig and New Flyer specs"
+    ]
   }
 ]

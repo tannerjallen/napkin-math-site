@@ -2040,5 +2040,56 @@
       "USBC",
       "Gillig and New Flyer specs"
     ]
+  },
+  {
+    "date": "2026-12-27",
+    "measure": "Game night count",
+    "most": "Most",
+    "least": "Fewest",
+    "level": "medium",
+    "items": [
+      {
+        "name": "Tiles in Scrabble",
+        "detail": "English set",
+        "value": 100,
+        "display": "100",
+        "note": "98 letter tiles plus 2 blanks."
+      },
+      {
+        "name": "Squares on a chessboard",
+        "detail": "Light and dark",
+        "value": 64,
+        "display": "64",
+        "note": "8 rows × 8 columns."
+      },
+      {
+        "name": "Cards in a deck",
+        "detail": "No jokers",
+        "value": 52,
+        "display": "52",
+        "note": "4 suits × 13 ranks."
+      },
+      {
+        "name": "Dots on a pair of dice",
+        "detail": "All faces, both dice",
+        "value": 42,
+        "display": "42",
+        "note": "Each die has 1+2+3+4+5+6 = 21 dots, so a pair has 42."
+      },
+      {
+        "name": "Pieces in a chess set",
+        "detail": "Both sides",
+        "value": 32,
+        "display": "32",
+        "note": "16 per side: 8 pawns, 2 rooks, 2 knights, 2 bishops, a queen and a king."
+      }
+    ],
+    "takeaway": "A pair of dice hides 42 dots - more than the 32 pieces in a whole chess set.",
+    "sources": [
+      "Hasbro/Mattel (Scrabble)",
+      "FIDE Laws of Chess",
+      "Standard 52-card deck",
+      "Standard six-sided dice"
+    ]
   }
 ]

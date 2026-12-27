@@ -2091,5 +2091,55 @@
       "Standard 52-card deck",
       "Standard six-sided dice"
     ]
+  },
+  {
+    "date": "2026-12-28",
+    "measure": "Heartbeats per minute",
+    "most": "Fastest",
+    "least": "Slowest",
+    "level": "easy",
+    "items": [
+      {
+        "name": "A mouse",
+        "detail": "At rest",
+        "value": 600,
+        "display": "≈600",
+        "note": "The Merck Veterinary Manual puts a mouse at 450-750 beats a minute - about 10 a second."
+      },
+      {
+        "name": "A rabbit",
+        "detail": "At rest",
+        "value": 250,
+        "display": "≈250",
+        "note": "The Merck Veterinary Manual gives rabbits 180-350 beats a minute at rest."
+      },
+      {
+        "name": "A human adult",
+        "detail": "At rest",
+        "value": 70,
+        "display": "≈70",
+        "note": "A normal adult resting heart rate is 60-100 beats a minute."
+      },
+      {
+        "name": "An elephant",
+        "detail": "At rest",
+        "value": 30,
+        "display": "≈30",
+        "note": "An adult elephant's heart beats about 25-35 times a minute."
+      },
+      {
+        "name": "A blue whale",
+        "detail": "Diving",
+        "value": 6,
+        "display": "≈4-8",
+        "note": "A 2019 Stanford study tagged a diving blue whale: its heart beat 4-8 times a minute, and as few as 2."
+      }
+    ],
+    "takeaway": "The bigger the animal, the slower the heart - a diving blue whale gets by on 4-8 beats a minute.",
+    "sources": [
+      "Merck Veterinary Manual",
+      "American Heart Association",
+      "Goldbogen et al., PNAS 2019"
+    ]
   }
 ]

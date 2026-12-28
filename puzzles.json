@@ -2141,5 +2141,57 @@
       "American Heart Association",
       "Goldbogen et al., PNAS 2019"
     ]
+  },
+  {
+    "date": "2026-12-29",
+    "measure": "Temperature",
+    "most": "Hottest",
+    "least": "Coolest",
+    "level": "easy",
+    "items": [
+      {
+        "name": "A lightning bolt",
+        "detail": "The air it passes through",
+        "value": 50000,
+        "display": "≈50,000°F",
+        "note": "The National Weather Service says lightning can heat the air it passes through to 50,000°F, about 5 times hotter than the sun's surface."
+      },
+      {
+        "name": "The sun's surface",
+        "detail": "The part we see",
+        "value": 10000,
+        "display": "≈10,000°F",
+        "note": "The visible surface runs about 10,000°F. The core is far hotter, at about 27 million°F."
+      },
+      {
+        "name": "Fresh lava",
+        "detail": "Hawaii, as it erupts",
+        "value": 2140,
+        "display": "≈2,140°F",
+        "note": "USGS puts erupting summit lava at Kilauea at about 2,140°F."
+      },
+      {
+        "name": "An oven baking cookies",
+        "detail": "Chocolate chip",
+        "value": 375,
+        "display": "375°F",
+        "note": "Nestle's classic Toll House recipe bakes at 375°F."
+      },
+      {
+        "name": "A hot sauna",
+        "detail": "Finnish style",
+        "value": 185,
+        "display": "≈185°F",
+        "note": "Finnish saunas usually run about 176 to 194°F, so 185°F is the middle."
+      }
+    ],
+    "takeaway": "A lightning bolt is about five times hotter than the surface of the sun.",
+    "sources": [
+      "National Weather Service",
+      "NASA",
+      "USGS",
+      "Nestle Toll House",
+      "Finland.fi and Sauna.fi"
+    ]
   }
 ]

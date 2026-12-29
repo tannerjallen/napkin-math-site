@@ -2193,5 +2193,55 @@
       "Nestle Toll House",
       "Finland.fi and Sauna.fi"
     ]
+  },
+  {
+    "date": "2026-12-30",
+    "measure": "Size on the map",
+    "most": "Biggest",
+    "least": "Smallest",
+    "level": "medium",
+    "items": [
+      {
+        "name": "Alaska",
+        "detail": "US state",
+        "value": 665384,
+        "display": "≈665,000 sq mi",
+        "note": "Total area from the US Census Bureau, water included. That's more than twice Texas."
+      },
+      {
+        "name": "Texas",
+        "detail": "US state",
+        "value": 268596,
+        "display": "≈269,000 sq mi",
+        "note": "Total area from the US Census Bureau, water included."
+      },
+      {
+        "name": "California",
+        "detail": "US state",
+        "value": 163695,
+        "display": "≈164,000 sq mi",
+        "note": "Total area from the US Census Bureau, water included. Third-biggest state."
+      },
+      {
+        "name": "Japan",
+        "detail": "All its islands",
+        "value": 145937,
+        "display": "≈146,000 sq mi",
+        "note": "Japan's official survey total is about 377,975 sq km - a bit smaller than California."
+      },
+      {
+        "name": "The United Kingdom",
+        "detail": "England, Scotland, Wales, NI",
+        "value": 94058,
+        "display": "≈94,000 sq mi",
+        "note": "About 243,610 sq km in the CIA World Factbook's archived editions, Northern Ireland and inland water included."
+      }
+    ],
+    "takeaway": "California is bigger than all of Japan, and Texas could hold the whole UK twice with room to spare.",
+    "sources": [
+      "US Census Bureau",
+      "Geospatial Information Authority of Japan",
+      "CIA World Factbook (archived)"
+    ]
   }
 ]

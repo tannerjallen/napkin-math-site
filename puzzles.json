@@ -2243,5 +2243,57 @@
       "Geospatial Information Authority of Japan",
       "CIA World Factbook (archived)"
     ]
+  },
+  {
+    "date": "2026-12-31",
+    "measure": "2026, in order",
+    "most": "Happened first",
+    "least": "Happened last",
+    "level": "medium",
+    "items": [
+      {
+        "name": "Bad Bunny's halftime show",
+        "detail": "Super Bowl LX",
+        "value": 326,
+        "display": "Feb 8",
+        "note": "He headlined the Super Bowl LX halftime show on February 8, with a set of about 13 minutes sung almost entirely in Spanish."
+      },
+      {
+        "name": "Artemis II heads for the moon",
+        "detail": "Four astronauts lift off",
+        "value": 274,
+        "display": "Apr 1",
+        "note": "NASA launched the crew on April 1. They flew around the moon and splashed down on April 10."
+      },
+      {
+        "name": "Taylor and Travis get married",
+        "detail": "Madison Square Garden",
+        "value": 181,
+        "display": "Jul 3",
+        "note": "Taylor Swift and Travis Kelce married on Friday, July 3, with Adam Sandler officiating."
+      },
+      {
+        "name": "Spain wins the World Cup",
+        "detail": "1-0 over Argentina",
+        "value": 165,
+        "display": "Jul 19",
+        "note": "Spain beat Argentina 1-0 in extra time in the final in New Jersey on July 19."
+      },
+      {
+        "name": "GTA VI comes out",
+        "detail": "Grand Theft Auto",
+        "value": 42,
+        "display": "Nov 19",
+        "note": "It came out on November 19. Take-Two estimates day-one retail sales of $3.79 billion."
+      }
+    ],
+    "takeaway": "Taylor and Travis got married while the World Cup was still going. Happy New Year!",
+    "sources": [
+      "Deseret News",
+      "NASA",
+      "NPR",
+      "CBS News",
+      "Take-Two Interactive"
+    ]
   }
 ]

@@ -2295,5 +2295,53 @@
       "CBS News",
       "Take-Two Interactive"
     ]
+  },
+  {
+    "date": "2027-01-01",
+    "measure": "How many in 2027",
+    "most": "Most",
+    "least": "Fewest",
+    "level": "hard",
+    "items": [
+      {
+        "name": "Weekend days",
+        "detail": "Saturdays and Sundays",
+        "value": 104,
+        "display": "104",
+        "note": "2027 has 52 Saturdays and 52 Sundays."
+      },
+      {
+        "name": "Days of summer",
+        "detail": "All of June, July and August",
+        "value": 92,
+        "display": "92",
+        "note": "30 + 31 + 31 = 92 days."
+      },
+      {
+        "name": "Days after Halloween",
+        "detail": "Nov 1 through Dec 31",
+        "value": 61,
+        "display": "61",
+        "note": "30 days of November plus 31 of December."
+      },
+      {
+        "name": "Fridays",
+        "detail": "Starting with New Year's Day",
+        "value": 53,
+        "display": "53",
+        "note": "365 days is 52 weeks plus one day. 2027 starts and ends on a Friday, so Friday gets the extra."
+      },
+      {
+        "name": "Mondays",
+        "detail": "Back-to-work days",
+        "value": 52,
+        "display": "52",
+        "note": "Every day of the week except Friday comes up exactly 52 times in 2027."
+      }
+    ],
+    "takeaway": "2027 starts and ends on a Friday, so it has 53 Fridays - and only 52 Mondays. Happy New Year!",
+    "sources": [
+      "The 2027 calendar"
+    ]
   }
 ]

@@ -2393,5 +2393,56 @@
       "US Bureau of Engraving and Printing",
       "US Treasury"
     ]
+  },
+  {
+    "date": "2027-01-03",
+    "measure": "How long ago",
+    "most": "Longest ago",
+    "least": "Most recent",
+    "level": "medium",
+    "items": [
+      {
+        "name": "The Colosseum opens",
+        "detail": "Rome",
+        "value": 1947,
+        "display": "≈1,950 years",
+        "note": "Emperor Titus opened it around AD 80 with 100 days of games."
+      },
+      {
+        "name": "Vikings reach America",
+        "detail": "Newfoundland, Canada",
+        "value": 1006,
+        "display": "≈1,000 years",
+        "note": "Tree rings show Norse settlers were cutting wood in Newfoundland by AD 1021 (Nature, 2021)."
+      },
+      {
+        "name": "Machu Picchu is built",
+        "detail": "Inca city in Peru",
+        "value": 607,
+        "display": "≈600 years",
+        "note": "Radiocarbon dates put it in use by about 1420 (Antiquity, 2021). The traditional date is about 1450."
+      },
+      {
+        "name": "Columbus sails to America",
+        "detail": "First voyage",
+        "value": 535,
+        "display": "≈535 years",
+        "note": "He sailed in 1492."
+      },
+      {
+        "name": "The Mayflower lands",
+        "detail": "The Pilgrims, Massachusetts",
+        "value": 407,
+        "display": "≈407 years",
+        "note": "The Pilgrims reached Cape Cod in November 1620."
+      }
+    ],
+    "takeaway": "Machu Picchu looks ancient, but it's only about 600 years old. The Colosseum had been standing for over 1,300 years by then.",
+    "sources": [
+      "Cassius Dio (Colosseum games)",
+      "Nature (2021)",
+      "Antiquity (2021)",
+      "National Park Service"
+    ]
   }
 ]
